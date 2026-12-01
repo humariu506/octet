@@ -1,0 +1,756 @@
+{
+ "format": "octet-cours/1",
+ "id": "multi-cm2",
+ "matiere": "Multimédia & information numérique",
+ "titre": "CM2 · Compression : les grandes lignes",
+ "court": "Multimédia · CM2",
+ "couleur": "#283593",
+ "source": "B3INFO.R512-26-27-CM.2.pdf (E. Incerti)",
+ "unites": [
+  {
+   "id": "u1",
+   "titre": "Données brutes et taux",
+   "resume": "Texte vs physique, tailles brutes, débits, taux usuels.",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "paires",
+     "q": "Classe chaque donnée dans sa famille (au sens du cours).",
+     "paires": [
+      [
+       "Image vectorielle d'un logiciel de dessin",
+       "Texte"
+      ],
+      [
+       "Page de roman scannée",
+       "Physique"
+      ],
+      [
+       "Fichier PDF bureautique",
+       "Texte"
+      ],
+      [
+       "Enregistrement d'un micro",
+       "Physique"
+      ]
+     ],
+     "expl": "Physique = issue d'un capteur, bruitée, peut être dégradée. Texte = générée par ordinateur, peut être compressée mais jamais dégradée."
+    },
+    {
+     "id": "q2",
+     "type": "vf",
+     "q": "Les données « texte » peuvent être dégradées lors de la compression, comme une photo.",
+     "rep": false,
+     "expl": "Elles se compressent assez facilement mais en aucun cas avec perte."
+    },
+    {
+     "id": "q3",
+     "type": "saisie",
+     "q": "Taille brute d'une image RGB de 1000 × 1000 pixels (1 octet par composante), en Mo ?",
+     "rep": [
+      "3",
+      "3mo",
+      "3 mo"
+     ],
+     "expl": "1000 × 1000 × 3 octets = 3 Mo (1 Mo en niveaux de gris)."
+    },
+    {
+     "id": "q4",
+     "type": "qcm",
+     "q": "Débit d'un son qualité CD (stéréo, 44,1 kHz, 16 bits) ?",
+     "choix": [
+      "≈ 1,4 Mb/s",
+      "≈ 44 kb/s",
+      "≈ 12 Mb/s",
+      "≈ 1,2 Gb/s"
+     ],
+     "rep": 0,
+     "expl": "2 × 44 100 × 16 ≈ 1 411 200 bits/s. Une minute pèse environ 10,5 Mo."
+    },
+    {
+     "id": "q5",
+     "type": "qcm",
+     "q": "Débit brut d'une vidéo Full HD (1920 × 1080, 24 bits, 24 img/s) ?",
+     "choix": [
+      "≈ 1,2 Gb/s",
+      "≈ 1,4 Mb/s",
+      "≈ 8 Gb/s",
+      "≈ 120 Mb/s"
+     ],
+     "rep": 0,
+     "expl": "1920 × 1080 × 24 × 24 ≈ 1,2 Gb/s : 2 h de vidéo ≈ 1 To."
+    },
+    {
+     "id": "q6",
+     "type": "paires",
+     "q": "Associe chaque type de données à son facteur de réduction moyen.",
+     "paires": [
+      [
+       "Texte (zip)",
+       "≈ 4 (taux ≈ 25 %)"
+      ],
+      [
+       "Image (jpg) et son (mp3)",
+       "≈ 10 (taux ≈ 10 %)"
+      ],
+      [
+       "Vidéo (mp4)",
+       "≈ 100, jusqu'à 1000 (taux ≈ 1 %)"
+      ]
+     ],
+     "expl": "Plus le signal est physique et redondant, plus on peut exploiter la perception pour le réduire."
+    },
+    {
+     "id": "q7",
+     "type": "qcm",
+     "q": "Pourquoi une sonate pour piano se compresse-t-elle mieux en mp3 qu'un morceau de death metal ?",
+     "choix": [
+      "Le signal est moins complexe et moins bruité",
+      "Le piano est plus aigu",
+      "Le mp3 est optimisé pour le piano",
+      "Le death metal est en mono"
+     ],
+     "rep": 0,
+     "expl": "Un signal complexe ou bruité se rapproche d'une distribution équiprobable : moins compressible."
+    },
+    {
+     "id": "q8",
+     "type": "vf",
+     "q": "Comme les capacités de stockage croissent de façon exponentielle, il n'est plus nécessaire de compresser.",
+     "rep": false,
+     "expl": "Les quantités de données brutes évoluent encore plus vite (≈ 50 Zo en 2023)."
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "titre": "Décorrélation",
+   "resume": "Démonter le signal : espaces, blocs, hiérarchies, plans de bits.",
+   "questions": [
+    {
+     "id": "q9",
+     "type": "paires",
+     "q": "Associe chaque espace de décorrélation à son intérêt.",
+     "paires": [
+      [
+       "Espace des couleurs",
+       "Moindre sensibilité aux couleurs qu'aux intensités"
+      ],
+      [
+       "Espace des fréquences",
+       "Traitements psycho-physiques"
+      ],
+      [
+       "Espace des valeurs",
+       "Exploiter les corrélations entre voisins"
+      ]
+     ],
+     "expl": "Changer de support pour rendre les événements indépendants ou révéler une information cachée."
+    },
+    {
+     "id": "q10",
+     "type": "qcm",
+     "q": "Que signifie GOP en vidéo MPEG ?",
+     "choix": [
+      "Group Of Pictures",
+      "Global Optimal Prediction",
+      "Graphic Output Plane",
+      "Gain Of Pixels"
+     ],
+     "rep": 0,
+     "expl": "Un bloc temporel d'images codé indépendamment."
+    },
+    {
+     "id": "q11",
+     "type": "qcm",
+     "q": "La décomposition hiérarchique fréquentielle est la base de…",
+     "choix": [
+      "la compression par ondelettes (JPEG2000)",
+      "GIF",
+      "zip",
+      "la DCT 8×8"
+     ],
+     "rep": 0,
+     "expl": "Décomposition en sous-bandes fréquentielles successives ; fondements théoriques très compliqués."
+    },
+    {
+     "id": "q12",
+     "type": "qcm",
+     "q": "Décomposition en plans de bits : quels plans compresse-t-on le mieux ?",
+     "choix": [
+      "Les plans de poids fort, très structurés",
+      "Les plans de poids faible",
+      "Tous de la même façon",
+      "Aucun"
+     ],
+     "rep": 0,
+     "expl": "Les plans faibles ressemblent à du bruit : on ne les compresse pas, ou on les jette. Les plans forts portent l'essentiel de l'information subjective et sont transmis en premier."
+    },
+    {
+     "id": "q13",
+     "type": "vf",
+     "q": "La transmission progressive d'une image envoie d'abord des versions basse résolution.",
+     "rep": true,
+     "expl": "Moins volumineuses, elles portent une grande part de l'information subjective ; le décodeur affiche les résolutions successives."
+    },
+    {
+     "id": "q14",
+     "type": "vf",
+     "q": "Les décorrélations sont souvent associées à des processus destructifs.",
+     "rep": true,
+     "expl": "L'information est séparée par niveaux : les niveaux de faible information sont dégradés ou supprimés, les autres préservés."
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "titre": "Quantification",
+   "resume": "Sous-échantillonnage, 4:2:0, tramage, couleurs indexées.",
+   "questions": [
+    {
+     "id": "q15",
+     "type": "qcm",
+     "q": "Qu'est-ce qui caractérise la quantification ?",
+     "choix": [
+      "Elle est irréversible et peu encadrée par les normes",
+      "Elle est réversible et normalisée",
+      "Elle ne s'applique qu'au texte",
+      "Elle ajoute de la redondance"
+     ],
+     "rep": 0,
+     "expl": "Elle élimine l'information jugée non essentielle selon des critères subjectifs. C'est souvent le « petit plus » breveté d'un codec."
+    },
+    {
+     "id": "q16",
+     "type": "qcm",
+     "q": "Supprimer le plan de bits 0 d'une image 8 bits revient à…",
+     "choix": [
+      "diviser les valeurs par 2 (passer à 7 bits)",
+      "diviser par 8",
+      "supprimer une couleur",
+      "doubler le contraste"
+     ],
+     "rep": 0,
+     "expl": "C'est la forme la plus simple de sous-échantillonnage : réduire la dynamique de n à p < n bits."
+    },
+    {
+     "id": "q17",
+     "type": "paires",
+     "q": "Associe chaque sous-échantillonnage colorimétrique à sa description.",
+     "paires": [
+      [
+       "4:4:4",
+       "Vidéo brute : 3 plans identiques (240 Mb/s)"
+      ],
+      [
+       "4:2:2",
+       "Chrominance à 4 bits/pix, norme PAL-CCIR-601 (160 Mb/s)"
+      ],
+      [
+       "4:1:1",
+       "Chrominance à 2 bits/pix, NTSC (120 Mb/s)"
+      ],
+      [
+       "4:2:0",
+       "Une ligne sur deux en chrominance : DVD, DV"
+      ]
+     ],
+     "expl": "4:2:0 a le même débit que 4:1:1 mais une meilleure qualité."
+    },
+    {
+     "id": "q18",
+     "type": "qcm",
+     "q": "Pourquoi peut-on dégrader les plans de chrominance ?",
+     "choix": [
+      "L'œil est moins sensible aux couleurs qu'à la luminosité",
+      "Ils sont plus petits",
+      "Ils sont déjà compressés",
+      "Ils ne servent qu'à l'impression"
+     ],
+     "rep": 0,
+     "expl": "L'image RGB est d'abord convertie en luminance/chrominance (YUV), puis la chrominance est codée avec moins de précision."
+    },
+    {
+     "id": "q19",
+     "type": "qcm",
+     "q": "Le tramage de Floyd-Steinberg, c'est…",
+     "choix": [
+      "une réduction de dynamique associée à une diffusion d'erreur",
+      "une transformée fréquentielle",
+      "un code préfixe",
+      "une compensation de mouvement"
+     ],
+     "rep": 0,
+     "expl": "Utilisé (anciennement) pour le fax et l'impression de photos dans les journaux : 8 bits → 1 bit par pixel."
+    },
+    {
+     "id": "q20",
+     "type": "qcm",
+     "q": "Image 24 bits recodée avec une palette de 64 teintes : quel taux de compression ?",
+     "choix": [
+      "25 % (6 bits au lieu de 24)",
+      "64 %",
+      "50 %",
+      "6 %"
+     ],
+     "rep": 0,
+     "expl": "Un index sur 64 teintes coûte 6 bits : l'image est 4 fois plus légère (hors palette)."
+    },
+    {
+     "id": "q21",
+     "type": "qcm",
+     "q": "Quels formats utilisent les couleurs indexées (quantification vectorielle) ?",
+     "choix": [
+      "GIF et PNG",
+      "JPEG et HEIF",
+      "mp3 et AAC",
+      "mkv et avi"
+     ],
+     "rep": 0,
+     "expl": "On extrait une palette de teintes caractéristiques et chaque pixel est remplacé par l'index de la teinte la plus proche."
+    },
+    {
+     "id": "q22",
+     "type": "vf",
+     "q": "À taux équivalent, JPEG est bien plus performant que GIF sur une photographie.",
+     "rep": true,
+     "expl": "C'est ce que montrent les exemples GIF 4 teintes vs JPEG 4:2:0 qualité 75 %."
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "titre": "Transformations et JPEG",
+   "resume": "Codage perceptuel mp3, DCT 8×8, DC/AC, chaîne JPEG.",
+   "questions": [
+    {
+     "id": "q23",
+     "type": "ordre",
+     "q": "Remets dans l'ordre un codec perceptuel audio (mp3).",
+     "items": [
+      "Séparer les composantes fréquentielles (bancs de filtres, Fourier)",
+      "Découper chaque bande en tronçons temporels",
+      "Quantifier (fréquences > 20 kHz, faibles intensités, masquage)",
+      "Coder le reste avec un VLC"
+     ],
+     "expl": "Le codeur VLC final effectue la seule vraie opération de compression."
+    },
+    {
+     "id": "q24",
+     "type": "qcm",
+     "q": "Dans un codec perceptuel audio, les tronçons temporels sont d'autant plus courts que…",
+     "choix": [
+      "la fréquence est élevée",
+      "la fréquence est basse",
+      "le son est fort",
+      "le débit est faible"
+     ],
+     "rep": 0,
+     "expl": "Cohérent avec l'audition : en haute fréquence, on a besoin d'une meilleure résolution temporelle."
+    },
+    {
+     "id": "q25",
+     "type": "paires",
+     "q": "Associe chaque domaine à sa transformée de référence.",
+     "paires": [
+      [
+       "Son",
+       "Transformée de Fourier (FFT)"
+      ],
+      [
+       "Image JPEG",
+       "Transformée en cosinus discrète (DCT)"
+      ],
+      [
+       "JPEG2000",
+       "Ondelettes"
+      ]
+     ],
+     "expl": "FFT et DCT sont passées depuis longtemps au niveau matériel (DSP)."
+    },
+    {
+     "id": "q26",
+     "type": "qcm",
+     "q": "Sur quelle taille de bloc opère la DCT de JPEG par défaut ?",
+     "choix": [
+      "8 × 8 = 64 pixels",
+      "16 × 16",
+      "32 × 32",
+      "Toute l'image"
+     ],
+     "rep": 0,
+     "expl": "Chaque bloc 8×8 est décomposé sur une base de 64 blocs fréquentiels (des « tôles ondulées »)."
+    },
+    {
+     "id": "q27",
+     "type": "qcm",
+     "q": "Que représente le coefficient (0, 0) d'un bloc DCT ?",
+     "choix": [
+      "La moyenne des intensités du bloc (coefficient DC)",
+      "Le pixel en haut à gauche",
+      "La plus haute fréquence",
+      "Le bruit du bloc"
+     ],
+     "rep": 0,
+     "expl": "Si le bloc est parfaitement uniforme, c'est la seule valeur non nulle."
+    },
+    {
+     "id": "q28",
+     "type": "qcm",
+     "q": "Où se trouvent les coefficients DCT les moins significatifs ?",
+     "choix": [
+      "Vers le coin inférieur droit (hautes fréquences)",
+      "Vers le coin supérieur gauche",
+      "Sur la diagonale",
+      "Au centre"
+     ],
+     "rep": 0,
+     "expl": "Les basses fréquences (haut-gauche) portent moyennes et dégradés ; les hautes fréquences, faibles, portent surtout du bruit."
+    },
+    {
+     "id": "q29",
+     "type": "multi",
+     "q": "Comment JPEG peut-il quantifier un bloc transformé ?",
+     "choix": [
+      "Par zonage (on élimine une zone prédéfinie)",
+      "Par seuillage (on élimine ce qui est sous un seuil)",
+      "Par des matrices de quantification",
+      "Par codage de Huffman",
+      "Par compensation de mouvement"
+     ],
+     "rep": [
+      0,
+      1,
+      2
+     ],
+     "expl": "Huffman vient après, en bout de chaîne ; la compensation de mouvement concerne la vidéo."
+    },
+    {
+     "id": "q30",
+     "type": "qcm",
+     "q": "Que devient le coefficient DC de chaque bloc dans JPEG ?",
+     "choix": [
+      "Il est codé à part, par différence avec le DC du bloc précédent",
+      "Il est supprimé",
+      "Il est codé avec les AC",
+      "Il est quantifié à 0"
+     ],
+     "rep": 0,
+     "expl": "Les DC forment un sous-signal très corrélé : on code DC₀, DC₁ − DC₀, DC₂ − DC₁… Les 63 AC forment un autre sous-signal, avec beaucoup de 0."
+    },
+    {
+     "id": "q31",
+     "type": "vf",
+     "q": "L'erreur de quantification post-DCT est diluée sur tout le bloc décodé, ce qui préserve contours et contrastes.",
+     "rep": true,
+     "expl": "C'est pour cela qu'on peut quantifier fortement sans grande incidence visuelle."
+    },
+    {
+     "id": "q32",
+     "type": "qcm",
+     "q": "Que fait JPEG avant la DCT ?",
+     "choix": [
+      "RGB → YCbCr puis sous-échantillonnage de la chrominance",
+      "Codage de Huffman",
+      "Tramage",
+      "Conversion en palette"
+     ],
+     "rep": 0,
+     "expl": "Puis chaque plan est découpé en blocs 8×8, transformé et quantifié ; Huffman ou le codage arithmétique arrivent en dernier."
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "titre": "Codage vidéo",
+   "resume": "GOP, images I/P/B, ordre de codage, CBR/VBR, mouvement.",
+   "questions": [
+    {
+     "id": "q33",
+     "type": "qcm",
+     "q": "Pourquoi 24 images par seconde suffisent-elles ?",
+     "choix": [
+      "Persistance rétinienne : il faut environ 1/24 s pour percevoir une image",
+      "C'est la limite des écrans",
+      "C'est imposé par MPEG",
+      "Pour diviser le débit par 24"
+     ],
+     "rep": 0,
+     "expl": "Au-delà, le système visuel humain a l'illusion du continu."
+    },
+    {
+     "id": "q34",
+     "type": "paires",
+     "q": "Associe chaque type d'image MPEG à sa description.",
+     "paires": [
+      [
+       "Image I (Intra)",
+       "Image entière codée en JPEG : référence, ≈ 2 bits/pix"
+      ],
+      [
+       "Image P (Predictive)",
+       "Différence avec une image antérieure, ≈ 0,4 bit/pix"
+      ],
+      [
+       "Image B (Bidirectional)",
+       "Différence avec une image antérieure et une postérieure, ≈ 0,02 bit/pix"
+      ]
+     ],
+     "expl": "Les images I définissent la qualité finale du flux."
+    },
+    {
+     "id": "q35",
+     "type": "qcm",
+     "q": "Quelles images propagent les erreurs ?",
+     "choix": [
+      "Les images P, quand elles servent de référence à d'autres P",
+      "Les images B",
+      "Les images I",
+      "Aucune"
+     ],
+     "rep": 0,
+     "expl": "Les images B ne servent jamais de référence : elles ne propagent pas les erreurs."
+    },
+    {
+     "id": "q36",
+     "type": "vf",
+     "q": "Un GOP commence toujours par une image I.",
+     "rep": true,
+     "expl": "Il est codé indépendamment : si un GOP pose problème, le décodeur saute au suivant."
+    },
+    {
+     "id": "q37",
+     "type": "qcm",
+     "q": "Pourquoi l'ordre de codage des images diffère-t-il de l'ordre d'affichage ?",
+     "choix": [
+      "Une image B a besoin de son image de référence postérieure, qui doit être transmise avant elle",
+      "Pour brouiller le flux",
+      "Pour réduire la latence",
+      "Ce n'est pas le cas"
+     ],
+     "rep": 0,
+     "expl": "Affichage I B B P → codage I P B B."
+    },
+    {
+     "id": "q38",
+     "type": "paires",
+     "q": "Associe chaque mode de débit à sa description.",
+     "paires": [
+      [
+       "CBR",
+       "GOP constants, quelle que soit la complexité ; seul mode du MPEG-1"
+      ],
+      [
+       "VBR",
+       "GOP adaptés à la complexité, codage en deux passes ; MPEG-2 et suivants"
+      ]
+     ],
+     "expl": "En VBR, si rien ne bouge, les séquences s'allongent et le gain augmente."
+    },
+    {
+     "id": "q39",
+     "type": "multi",
+     "q": "Quels sont les effets sur le ratio qualité/compression ?",
+     "choix": [
+      "Plus d'images I : meilleure qualité, moins de compression",
+      "Plus d'images P : plus de compression, mais propagation d'erreurs",
+      "Plus d'images B : plus de compression sans propager d'erreurs",
+      "La longueur des GOP change fortement le ratio",
+      "Plus d'images I : plus de compression"
+     ],
+     "rep": [
+      0,
+      1,
+      2
+     ],
+     "expl": "La longueur des GOP n'a pas d'influence directe sur le ratio."
+    },
+    {
+     "id": "q40",
+     "type": "qcm",
+     "q": "En streaming, combien de slices par image vaut-il mieux utiliser ?",
+     "choix": [
+      "Un nombre élevé, pour mieux résister aux erreurs",
+      "Une seule, toujours",
+      "Aucune",
+      "Autant que de pixels"
+     ],
+     "rep": 0,
+     "expl": "Une seule slice donne le meilleur taux de compression en usage standard."
+    },
+    {
+     "id": "q41",
+     "type": "ordre",
+     "q": "Remets dans l'ordre l'estimation de mouvement par block matching.",
+     "items": [
+      "Comparer le macrobloc courant aux blocs voisins de l'image de référence",
+      "Sélectionner le bloc le plus proche",
+      "Calculer le bloc erreur et le vecteur mouvement",
+      "Coder le bloc erreur (DCT) et le vecteur"
+     ],
+     "expl": "Si aucune correspondance n'est trouvée, le bloc est codé tel quel."
+    },
+    {
+     "id": "q42",
+     "type": "paires",
+     "q": "Estimation ou compensation de mouvement : qui fait quoi ?",
+     "paires": [
+      [
+       "Estimation de mouvement",
+       "Codeur : cherche le bloc de référence et le vecteur"
+      ],
+      [
+       "Compensation de mouvement",
+       "Décodeur : reconstruit le bloc à partir de la référence et du vecteur"
+      ]
+     ],
+     "expl": "C'est la partie du MPEG la plus coûteuse, la moins normée et la moins documentée."
+    },
+    {
+     "id": "q43",
+     "type": "paires",
+     "q": "Associe chaque norme à sa technique de segmentation du mouvement.",
+     "paires": [
+      [
+       "MPEG-1",
+       "Blocs rectangulaires"
+      ],
+      [
+       "MPEG-2",
+       "Quadtree"
+      ],
+      [
+       "MPEG-4",
+       "Triangulation"
+      ],
+      [
+       "MPEG-7",
+       "Séparation fond / objets, métadonnées riches"
+      ]
+     ],
+     "expl": "Plus la norme est récente, plus la qualité et le coût augmentent."
+    },
+    {
+     "id": "q44",
+     "type": "ordre",
+     "q": "Remets dans l'ordre la hiérarchie d'un flux MPEG, du plus grand au plus petit.",
+     "items": [
+      "Séquence",
+      "GOP",
+      "Image (frame)",
+      "Slice",
+      "Macrobloc",
+      "Bloc 8×8"
+     ],
+     "expl": "Chaque niveau a son en-tête ; le décodeur peut sauter une slice ou un macrobloc en cas d'erreur."
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "titre": "Standards audio et vidéo",
+   "resume": "H.264/AAC, profils, conteneurs et codecs (pour culture).",
+   "questions": [
+    {
+     "id": "q45",
+     "type": "multi",
+     "q": "Quelles innovations apporte H.264 par rapport à MPEG-2 ?",
+     "choix": [
+      "DCT entière mixée avec des ondelettes sur les zones à faible énergie",
+      "Compensation de mouvement avec plus d'images de référence",
+      "Codeurs arithmétiques plus évolués",
+      "Abandon de la DCT",
+      "Suppression des images I"
+     ],
+     "rep": [
+      0,
+      1,
+      2
+     ],
+     "expl": "L'effet de bloc du JPEG est remplacé par un flou plus discret."
+    },
+    {
+     "id": "q46",
+     "type": "paires",
+     "q": "Associe chaque profil H.264 à son usage.",
+     "paires": [
+      [
+       "Baseline",
+       "Mobile, bas débit, visio"
+      ],
+      [
+       "Extended",
+       "Streaming"
+      ],
+      [
+       "Main / High",
+       "Supports : DVD-HD, Blu-ray"
+      ],
+      [
+       "High 4:2:2 / 4:4:4",
+       "Professionnel : cinéma, effets spéciaux"
+      ]
+     ],
+     "expl": "Une norme qui se veut universelle, avec des profils spécialisés."
+    },
+    {
+     "id": "q47",
+     "type": "paires",
+     "q": "Associe chaque format audio à sa description.",
+     "paires": [
+      [
+       "AAC",
+       "Évolution du MP3, partie audio de H.264, .m4a"
+      ],
+      [
+       "Vorbis",
+       "Format ouvert de Xiph.org, conteneur Ogg"
+      ],
+      [
+       "WAV",
+       "Brut ou compressé sans perte en (A)DPCM"
+      ],
+      [
+       "AC3",
+       "Multicanal : autre nom de Dolby Digital"
+      ]
+     ],
+     "expl": "MIDI, lui, est l'équivalent vectoriel du son : un synthétiseur le reproduit."
+    },
+    {
+     "id": "q48",
+     "type": "qcm",
+     "q": "Matroska (.mkv) est…",
+     "choix": [
+      "un conteneur ouvert, multiplateforme et universel",
+      "un codec vidéo propriétaire",
+      "un format audio de Microsoft",
+      "une norme de télévision"
+     ],
+     "rep": 0,
+     "expl": "Son nom vient de « matriochka », la poupée russe ; il concurrence AVI, QuickTime et MP4."
+    },
+    {
+     "id": "q49",
+     "type": "qcm",
+     "q": "Comment synchronise-t-on les flux audio et vidéo ?",
+     "choix": [
+      "Un module scheduler et des time codes dans les en-têtes des GOP",
+      "En les codant dans le même bloc 8×8",
+      "Par la fréquence d'échantillonnage",
+      "Ce n'est pas nécessaire"
+     ],
+     "rep": 0,
+     "expl": "Particulièrement important en diffusion et pour les flux VBR."
+    },
+    {
+     "id": "q50",
+     "type": "vf",
+     "q": "FFmpeg et VLC sont des projets libres qui reconnaissent la plupart des formats.",
+     "rep": true,
+     "expl": "VLC s'appuie d'ailleurs sur FFmpeg."
+    }
+   ]
+  }
+ ]
+}

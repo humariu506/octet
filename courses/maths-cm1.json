@@ -1,0 +1,752 @@
+{
+ "format": "octet-cours/1",
+ "id": "maths-cm1",
+ "matiere": "Modélisations mathématiques",
+ "titre": "CM1 · Codage numérique : les nombres",
+ "court": "Maths · CM1",
+ "couleur": "#c2185b",
+ "source": "B3INFO.R216.26-27-CM.1.pdf (E. Incerti)",
+ "unites": [
+  {
+   "id": "u1",
+   "titre": "Unités et bases",
+   "resume": "bit, octet, K et Ki ; écriture en base b, conversions.",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "qcm",
+     "q": "Combien de valeurs différentes peut prendre un octet ?",
+     "choix": [
+      "256",
+      "255",
+      "8",
+      "1024"
+     ],
+     "rep": 0,
+     "expl": "8 bits → 2⁸ = 256 valeurs, de 0 (00000000) à 255 (11111111)."
+    },
+    {
+     "id": "q2",
+     "type": "paires",
+     "q": "Associe chaque préfixe à sa valeur.",
+     "paires": [
+      [
+       "1 Ko (kilo)",
+       "1000 octets"
+      ],
+      [
+       "1 Kio (kibi)",
+       "1024 octets"
+      ],
+      [
+       "1 Mio (mébi)",
+       "2²⁰ octets"
+      ],
+      [
+       "1 Mo (méga)",
+       "10⁶ octets"
+      ]
+     ],
+     "expl": "Norme IEC (1998) : kibi, mébi, gibi… sont des puissances de 2¹⁰ = 1024 ; kilo, méga, giga… des puissances de 10³."
+    },
+    {
+     "id": "q3",
+     "type": "qcm",
+     "q": "Quel est l'écart approximatif entre 1 To et 1 Tio ?",
+     "choix": [
+      "≈ 10 %",
+      "≈ 2,4 %",
+      "≈ 0,1 %",
+      "≈ 50 %"
+     ],
+     "rep": 0,
+     "expl": "1 Tio = 1,024⁴ To ≈ 1,1 To : environ 10 % d'écart, contre 2,4 % entre Ko et Kio. Plus on monte, plus l'écart se creuse."
+    },
+    {
+     "id": "q4",
+     "type": "saisie",
+     "q": "1 Kbit = 1000 bits. Combien d'octets cela fait-il ?",
+     "rep": [
+      "125"
+     ],
+     "expl": "1000 / 8 = 125 octets."
+    },
+    {
+     "id": "q5",
+     "type": "qcm",
+     "q": "Combien de valeurs peut-on représenter avec p chiffres en base b ?",
+     "choix": [
+      "bᵖ",
+      "bᵖ − 1",
+      "p·b",
+      "pᵇ"
+     ],
+     "rep": 0,
+     "expl": "Il y a bᵖ valeurs, de 0 à bᵖ − 1 (la plus grande)."
+    },
+    {
+     "id": "q6",
+     "type": "qcm",
+     "q": "Que devient un nombre écrit en base b quand on ajoute un 0 à droite (1010 → 10100) ?",
+     "choix": [
+      "Il est multiplié par b",
+      "Il est multiplié par 10",
+      "Il est multiplié par 2",
+      "Il ne change pas"
+     ],
+     "rep": 0,
+     "expl": "Chaque chiffre passe au rang supérieur : le nombre est multiplié par la base b. Un 0 à gauche ne change rien."
+    },
+    {
+     "id": "q7",
+     "type": "saisie",
+     "q": "Convertis (101010)₂ en décimal.",
+     "rep": [
+      "42"
+     ],
+     "expl": "32 + 8 + 2 = 42."
+    },
+    {
+     "id": "q8",
+     "type": "saisie",
+     "q": "Convertis (1000)₁₀ en hexadécimal (écris par exemple 0x1F4).",
+     "rep": [
+      "0x3E8",
+      "3E8"
+     ],
+     "expl": "1000 % 16 = 8, reste 62 ; 62 % 16 = 14 (E), reste 3 ; 3 → 3. On lit de bas en haut : 0x3E8."
+    },
+    {
+     "id": "q9",
+     "type": "saisie",
+     "q": "Convertis (CAFE)₁₆ en décimal.",
+     "rep": [
+      "51966"
+     ],
+     "expl": "12·16³ + 10·16² + 15·16 + 14 = 49152 + 2560 + 240 + 14 = 51966."
+    },
+    {
+     "id": "q10",
+     "type": "qcm",
+     "q": "Que vaut (123)₈ en décimal ?",
+     "choix": [
+      "83",
+      "123",
+      "291",
+      "99"
+     ],
+     "rep": 0,
+     "expl": "1·64 + 2·8 + 3 = 83."
+    },
+    {
+     "id": "q11",
+     "type": "vf",
+     "q": "(123)₂ est une écriture valide.",
+     "rep": false,
+     "expl": "En base 2, seuls les chiffres 0 et 1 existent : (123)₂ n'est pas défini."
+    },
+    {
+     "id": "q12",
+     "type": "ordre",
+     "q": "Remets dans l'ordre l'algorithme de conversion de n (décimal) vers la base b.",
+     "items": [
+      "Tant que n ≠ 0 :",
+      "chiffre c_k = n % b",
+      "n = n // b",
+      "k = k + 1, puis recommencer",
+      "Lire les chiffres du dernier au premier"
+     ],
+     "expl": "Divisions successives par b : les restes donnent les chiffres, du poids faible au poids fort."
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "titre": "Hexa, binaire et entiers machine",
+   "resume": "Groupes de 4 bits, byte, word, boutisme.",
+   "questions": [
+    {
+     "id": "q13",
+     "type": "saisie",
+     "q": "Convertis 0x3A4B en binaire (4 groupes de 4 bits, sans espaces).",
+     "rep": [
+      "0011101001001011",
+      "11101001001011"
+     ],
+     "expl": "Chaque chiffre hexa = 4 bits : 3 → 0011, A → 1010, 4 → 0100, B → 1011."
+    },
+    {
+     "id": "q14",
+     "type": "saisie",
+     "q": "Convertis (0001 1111 1100 0011)₂ en hexadécimal.",
+     "rep": [
+      "0x1FC3",
+      "1FC3"
+     ],
+     "expl": "On groupe par 4 : 0001 → 1, 1111 → F, 1100 → C, 0011 → 3."
+    },
+    {
+     "id": "q15",
+     "type": "qcm",
+     "q": "Pourquoi l'hexadécimal est-il pratique pour les octets ?",
+     "choix": [
+      "2 chiffres hexa = 1 octet exactement",
+      "1 chiffre hexa = 1 octet",
+      "Il utilise moins de mémoire",
+      "Le processeur calcule en base 16"
+     ],
+     "rep": 0,
+     "expl": "16 = 2⁴ : un chiffre hexa code 4 bits, donc 2 chiffres codent un octet (00 à FF)."
+    },
+    {
+     "id": "q16",
+     "type": "paires",
+     "q": "Associe chaque appel Python à son résultat.",
+     "paires": [
+      [
+       "bin(171)",
+       "0b10101011"
+      ],
+      [
+       "hex(171)",
+       "0xab"
+      ],
+      [
+       "int('ab', 16)",
+       "171"
+      ],
+      [
+       "0b1111",
+       "15"
+      ]
+     ],
+     "expl": "bin, hex et int permettent les conversions en Python 3."
+    },
+    {
+     "id": "q17",
+     "type": "qcm",
+     "q": "Qu'est-ce qu'un « word » sur un système 64 bits ?",
+     "choix": [
+      "8 octets : la taille des registres du processeur",
+      "1 octet : la plus petite unité adressable",
+      "2 octets",
+      "64 octets"
+     ],
+     "rep": 0,
+     "expl": "Le word est la taille des registres : 4 octets en 32 bits, 8 octets en 64 bits. Le byte est la plus petite unité adressable."
+    },
+    {
+     "id": "q18",
+     "type": "qcm",
+     "q": "En little-endian, comment est stocké l'entier 16 bits 0x00FF en mémoire ?",
+     "choix": [
+      "FF puis 00 (poids faible en premier)",
+      "00 puis FF (poids fort en premier)",
+      "FF FF",
+      "0F 0F"
+     ],
+     "rep": 0,
+     "expl": "Petit-boutiste (LSB first) : l'octet de poids faible vient en premier."
+    },
+    {
+     "id": "q19",
+     "type": "vf",
+     "q": "Le boutisme compte surtout quand on échange des données binaires entre machines (écriture, protocole, lecture).",
+     "rep": true,
+     "expl": "Dans un programme, il est généralement transparent ; il devient critique dès qu'on lit ou écrit des données binaires brutes."
+    },
+    {
+     "id": "q20",
+     "type": "qcm",
+     "q": "Pourquoi manipuler des données plus petites qu'un octet si la machine ne connaît rien en dessous ?",
+     "choix": [
+      "Pour les flux compressés et pour extraire des champs de trames réseau avec des masques",
+      "Pour accélérer les calculs flottants",
+      "Pour économiser des registres",
+      "Ce n'est jamais nécessaire"
+     ],
+     "rep": 0,
+     "expl": "Dans un flux compressé, les codes ont des tailles quelconques (1 bit à plusieurs dizaines) : l'octet n'y a plus de sens."
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "titre": "Algèbre de Boole et opérateurs",
+   "resume": "NOT, AND, OR, XOR ; propriétés ; opérateurs bit à bit, globaux, décalages, masques.",
+   "questions": [
+    {
+     "id": "q21",
+     "type": "paires",
+     "q": "Associe chaque opérateur à sa propriété.",
+     "paires": [
+      [
+       "AND (a & b)",
+       "VRAI si a et b sont VRAI : une multiplication"
+      ],
+      [
+       "OR (a | b)",
+       "VRAI si a ou b est VRAI : presque une addition"
+      ],
+      [
+       "XOR (a ^ b)",
+       "VRAI si a ≠ b : addition sans retenue"
+      ],
+      [
+       "NOT (ā)",
+       "Inverse la valeur"
+      ]
+     ],
+     "expl": "Les quatre connecteurs élémentaires de l'algèbre de Boole."
+    },
+    {
+     "id": "q22",
+     "type": "qcm",
+     "q": "Selon les lois de négation (De Morgan), NOT(a | b) vaut…",
+     "choix": [
+      "NOT a & NOT b",
+      "NOT a | NOT b",
+      "a & b",
+      "a ^ b"
+     ],
+     "rep": 0,
+     "expl": "NOT(a | b) = ā & b̄ et NOT(a & b) = ā | b̄."
+    },
+    {
+     "id": "q23",
+     "type": "qcm",
+     "q": "Que vaut a ^ a ?",
+     "choix": [
+      "0",
+      "1",
+      "a",
+      "NOT a"
+     ],
+     "rep": 0,
+     "expl": "Un bit XOR lui-même donne toujours 0, et a ^ NOT a = 1. C'est ce qui rend le XOR si utile pour les masques et l'échange de variables."
+    },
+    {
+     "id": "q24",
+     "type": "vf",
+     "q": "a | (NOT a & b) = a | b.",
+     "rep": true,
+     "expl": "Par distributivité : (a | ā) & (a | b) = 1 & (a | b) = a | b."
+    },
+    {
+     "id": "q25",
+     "type": "carte",
+     "q": "Demi-additionneur 1 bit : que valent la somme S et la retenue C ?",
+     "rep": "S = A ^ B (XOR) et C = A & B (AND). Il gère la retenue sortante mais pas la retenue entrante ; l'additionneur complet en cascade deux."
+    },
+    {
+     "id": "q26",
+     "type": "saisie",
+     "q": "Calcule 6 & 3 (0110 & 0011) en décimal.",
+     "rep": [
+      "2"
+     ],
+     "expl": "0110 & 0011 = 0010 = 2 : seuls les bits à 1 des deux côtés restent."
+    },
+    {
+     "id": "q27",
+     "type": "saisie",
+     "q": "Calcule 6 ^ 3 (0110 ^ 0011) en décimal.",
+     "rep": [
+      "5"
+     ],
+     "expl": "0110 ^ 0011 = 0101 = 5."
+    },
+    {
+     "id": "q28",
+     "type": "saisie",
+     "q": "Calcule (142)₈ᵦ & (27)₈ᵦ en décimal.",
+     "rep": [
+      "10"
+     ],
+     "expl": "10001110 & 00011011 = 00001010 = 10."
+    },
+    {
+     "id": "q29",
+     "type": "qcm",
+     "q": "Qu'affiche Python pour `3 and 6` ? (en C, 3 && 6 vaut 1)",
+     "choix": [
+      "6",
+      "1",
+      "True",
+      "3"
+     ],
+     "rep": 0,
+     "expl": "En Python, `and` renvoie le dernier opérande évalué : 6 ; `3 or 6` renvoie 3. Les opérateurs globaux ne comparent que les valeurs (0 = FAUX)."
+    },
+    {
+     "id": "q30",
+     "type": "vf",
+     "q": "&& et & donnent toujours le même résultat sur des entiers.",
+     "rep": false,
+     "expl": "& compare bit à bit (6 & 9 = 0) ; && compare les valeurs globales (6 && 9 est VRAI). À ne pas confondre."
+    },
+    {
+     "id": "q31",
+     "type": "paires",
+     "q": "Associe chaque décalage à son effet.",
+     "paires": [
+      [
+       "x << 1",
+       "Multiplie par 2"
+      ],
+      [
+       "x >> 1",
+       "Division entière par 2"
+      ],
+      [
+       "x << 3",
+       "Multiplie par 8"
+      ],
+      [
+       "x >> 2",
+       "Division entière par 4"
+      ]
+     ],
+     "expl": "Les bits qui sortent sont perdus ; on complète avec des 0. Attention au dépassement de capacité à gauche."
+    },
+    {
+     "id": "q32",
+     "type": "qcm",
+     "q": "Comment extraire le bit bᵢ d'un octet X ?",
+     "choix": [
+      "(X >> i) & 1",
+      "X & i",
+      "X | (1 << i)",
+      "X ^ i"
+     ],
+     "rep": 0,
+     "expl": "On amène le bit i en position 0, puis on masque avec 1."
+    },
+    {
+     "id": "q33",
+     "type": "paires",
+     "q": "Associe chaque opération sur le bit i de X au masque utilisé.",
+     "paires": [
+      [
+       "Mettre bᵢ à 1",
+       "X | (1 << i)"
+      ],
+      [
+       "Mettre bᵢ à 0",
+       "X & ~(1 << i)"
+      ],
+      [
+       "Inverser bᵢ",
+       "X ^ (1 << i)"
+      ],
+      [
+       "Mettre à 0 les 4 bits de poids faible",
+       "X & 0xF0"
+      ]
+     ],
+     "expl": "OR pour forcer à 1, AND avec un masque inversé pour forcer à 0, XOR pour basculer."
+    },
+    {
+     "id": "q34",
+     "type": "qcm",
+     "q": "x = 13, y = 9. On exécute x = x ^ y ; y = x ^ y ; x = x ^ y. Résultat ?",
+     "choix": [
+      "x = 9, y = 13",
+      "x = 13, y = 9",
+      "x = 0, y = 0",
+      "x = 4, y = 4"
+     ],
+     "rep": 0,
+     "expl": "C'est l'échange par XOR, sans variable temporaire."
+    },
+    {
+     "id": "q35",
+     "type": "qcm",
+     "q": "Premier octet RTCP : vv p nnnnn. Comment extraire N (5 bits) ?",
+     "choix": [
+      "B & 0x1F",
+      "B >> 5",
+      "(B >> 6) & 3",
+      "B & 0xE0"
+     ],
+     "rep": 0,
+     "expl": "0x1F = 00011111 garde les 5 bits de poids faible. V = (B >> 6) & 3 et P = (B >> 5) & 1."
+    },
+    {
+     "id": "q36",
+     "type": "saisie",
+     "q": "Recrée l'octet RTCP à partir de V, P, N : écris l'expression avec des décalages et des OR (ex. (V<<6)|…).",
+     "rep": [
+      "(V<<6)|(P<<5)|N",
+      "(v<<6)|(p<<5)|n",
+      "V<<6|P<<5|N"
+     ],
+     "expl": "(V << 6) | (P << 5) | N place chaque champ à sa position."
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "titre": "Addition et entiers relatifs",
+   "resume": "Addition binaire, dépassement, bit de signe, complément à 2.",
+   "questions": [
+    {
+     "id": "q37",
+     "type": "saisie",
+     "q": "Calcule (111)₂ + (11)₂ en binaire.",
+     "rep": [
+      "1010",
+      "(1010)2"
+     ],
+     "expl": "7 + 3 = 10 = (1010)₂. La retenue se propage comme en décimal."
+    },
+    {
+     "id": "q38",
+     "type": "qcm",
+     "q": "Sur 8 bits non signés, que vaut 255 + 1 ?",
+     "choix": [
+      "0",
+      "256",
+      "255",
+      "−1"
+     ],
+     "rep": 0,
+     "expl": "La retenue sort du format et l'addition « boucle » : (x + y) % 2ⁿ."
+    },
+    {
+     "id": "q39",
+     "type": "saisie",
+     "q": "Sur 4 bits non signés, calcule 11 + 7.",
+     "rep": [
+      "2"
+     ],
+     "expl": "18 % 16 = 2 : (1011) + (0111) = (0010) avec dépassement."
+    },
+    {
+     "id": "q40",
+     "type": "qcm",
+     "q": "Inconvénients de la représentation avec bit de signe ?",
+     "choix": [
+      "Deux zéros (+0 et −0) et des opérations arithmétiques non naturelles",
+      "Impossible de coder les positifs",
+      "Seulement 128 valeurs",
+      "Aucun"
+     ],
+     "rep": 0,
+     "expl": "+0 = 0000 0000 et −0 = 1000 0000 ; plage [−127, +127] (255 valeurs) ; (+1) + (−2) ne donne pas −1 naturellement."
+    },
+    {
+     "id": "q41",
+     "type": "carte",
+     "q": "Comment obtient-on −x en complément à 2 ?",
+     "rep": "−x = 1 + x̄ : on inverse tous les bits (complément à 1), puis on ajoute 1."
+    },
+    {
+     "id": "q42",
+     "type": "saisie",
+     "q": "Écris −1 en complément à 2 sur 8 bits.",
+     "rep": [
+      "11111111",
+      "1111 1111"
+     ],
+     "expl": "1 = 00000001 → inverse : 11111110 → +1 : 11111111."
+    },
+    {
+     "id": "q43",
+     "type": "saisie",
+     "q": "Écris −15 en complément à 2 sur 8 bits.",
+     "rep": [
+      "11110001",
+      "1111 0001"
+     ],
+     "expl": "15 = 00001111 → inverse : 11110000 → +1 : 11110001."
+    },
+    {
+     "id": "q44",
+     "type": "qcm",
+     "q": "Plage des entiers en complément à 2 sur 8 bits ?",
+     "choix": [
+      "[−128, +127]",
+      "[−127, +127]",
+      "[−128, +128]",
+      "[0, 255]"
+     ],
+     "rep": 0,
+     "expl": "Sur n bits : de −2ⁿ⁻¹ à 2ⁿ⁻¹ − 1. Un seul zéro, d'où une valeur négative de plus."
+    },
+    {
+     "id": "q45",
+     "type": "multi",
+     "q": "Quelles propriétés vérifie le complément à 2 ?",
+     "choix": [
+      "Un seul zéro",
+      "x + (−x) = 0 sur n bits",
+      "La soustraction se fait par x + ȳ + 1",
+      "127 + 1 donne +128 sur 8 bits",
+      "Deux zéros"
+     ],
+     "rep": [
+      0,
+      1,
+      2
+     ],
+     "expl": "Standard universel depuis 1970. Aux limites, 127 + 1 « se replie » sur −128."
+    },
+    {
+     "id": "q46",
+     "type": "vf",
+     "q": "En complément à 2 sur 8 bits, 0111 1111 + 0000 0001 donne −128.",
+     "rep": true,
+     "expl": "Repliement aux limites : 127 + 1 = 1000 0000 = −128."
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "titre": "Réels et IEEE 754",
+   "resume": "Virgule fixe ou flottante, signe/exposant/mantisse, précision.",
+   "questions": [
+    {
+     "id": "q47",
+     "type": "carte",
+     "q": "Quelle identité est à la base de la décomposition dyadique ?",
+     "rep": "∑ 2⁻ᵏ (k de 1 à ∞) = 1/2 + 1/4 + 1/8 + … = 1. Tout réel de [0, 1] s'écrit ∑ bₖ 2⁻ᵏ avec bₖ ∈ {0, 1}."
+    },
+    {
+     "id": "q48",
+     "type": "paires",
+     "q": "Float IEEE 754 sur 32 bits : associe chaque champ à sa taille.",
+     "paires": [
+      [
+       "Signe S",
+       "1 bit"
+      ],
+      [
+       "Exposant E",
+       "8 bits"
+      ],
+      [
+       "Mantisse M",
+       "23 bits"
+      ]
+     ],
+     "expl": "x = (−1)ˢ × 2^(E−127) × (1 + M)."
+    },
+    {
+     "id": "q49",
+     "type": "qcm",
+     "q": "Quel est le biais de l'exposant en simple précision ?",
+     "choix": [
+      "127",
+      "128",
+      "255",
+      "1023"
+     ],
+     "rep": 0,
+     "expl": "On stocke E (0 à 255) et l'exposant réel vaut E − 127. (1023 est le biais du double.)"
+    },
+    {
+     "id": "q50",
+     "type": "qcm",
+     "q": "Pour 205,41406, on a 128 ≤ x < 256, donc x = 2⁷ × 1,6048. Que vaut le champ E ?",
+     "choix": [
+      "134",
+      "7",
+      "127",
+      "135"
+     ],
+     "rep": 0,
+     "expl": "E − 127 = 7, donc E = 134 = 10000110."
+    },
+    {
+     "id": "q51",
+     "type": "vf",
+     "q": "0,1 est représentable exactement en float.",
+     "rep": false,
+     "expl": "0,1 = 2⁻⁴ + 2⁻⁵ + 2⁻⁸ + 2⁻⁹ + … : développement binaire infini, donc arrondi. En revanche 0,00390625 = 2⁻⁸ est exact."
+    },
+    {
+     "id": "q52",
+     "type": "paires",
+     "q": "Associe chaque valeur spéciale à son codage.",
+     "paires": [
+      [
+       "±0.0",
+       "Exposant et mantisse nuls"
+      ],
+      [
+       "±∞",
+       "Exposant maximal, mantisse nulle"
+      ],
+      [
+       "NaN",
+       "Exposant maximal, mantisse non nulle"
+      ]
+     ],
+     "expl": "Il y a donc deux zéros (+0.0 et −0.0) et deux infinis."
+    },
+    {
+     "id": "q53",
+     "type": "qcm",
+     "q": "Pour additionner deux floats, que fait-on d'abord ?",
+     "choix": [
+      "On ramène les deux à l'exposant du plus grand en décalant la mantisse du plus petit",
+      "On additionne les exposants",
+      "On multiplie les mantisses",
+      "On convertit en entiers"
+     ],
+     "rep": 0,
+     "expl": "Les bits sortis à droite lors du décalage sont perdus : perte de précision possible."
+    },
+    {
+     "id": "q54",
+     "type": "qcm",
+     "q": "Si l'écart entre les exposants de x et y dépasse 23, que vaut x + y ?",
+     "choix": [
+      "x : l'addition est sans effet",
+      "x + y exactement",
+      "NaN",
+      "Une erreur"
+     ],
+     "rep": 0,
+     "expl": "La mantisse de y, décalée de plus de 23 bits, vaut 0. Il vaut mieux sommer des valeurs du même ordre de grandeur."
+    },
+    {
+     "id": "q55",
+     "type": "qcm",
+     "q": "Pour calculer ∑ 1/p² de p = 1 à N en float, quel ordre est « moins faux » ?",
+     "choix": [
+      "Du plus petit terme au plus grand (p de N à 1)",
+      "Du plus grand au plus petit (p de 1 à N)",
+      "Peu importe",
+      "Ordre aléatoire"
+     ],
+     "rep": 0,
+     "expl": "On additionne d'abord les petits termes entre eux, de même ordre de grandeur, avant de les ajouter aux grands."
+    },
+    {
+     "id": "q56",
+     "type": "qcm",
+     "q": "La boucle « x = 0.0 ; tant que x ≠ 1.0 : x = x + 0.1 » en float…",
+     "choix": [
+      "ne s'arrête jamais",
+      "s'arrête après 10 tours",
+      "s'arrête après 11 tours",
+      "provoque une erreur"
+     ],
+     "rep": 0,
+     "expl": "0,1 n'est pas exact : x ne vaut jamais exactement 1.0. Avec un pas de 0,125 (exact en binaire), tout fonctionne."
+    },
+    {
+     "id": "q57",
+     "type": "saisie",
+     "q": "En IEEE 754, quel est le bit de signe de −6,5 ?",
+     "rep": [
+      "1"
+     ],
+     "expl": "S = 1 ⇔ x < 0. (−6,5 = 1 10000001 101000… : E = 129, car 6,5 = 2² × 1,625.)"
+    }
+   ]
+  }
+ ]
+}

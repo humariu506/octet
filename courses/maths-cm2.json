@@ -1,0 +1,544 @@
+{
+ "format": "octet-cours/1",
+ "id": "maths-cm2",
+ "matiere": "Modélisations mathématiques",
+ "titre": "CM2 · Théorie de l'information & codage de source",
+ "court": "Maths · CM2",
+ "couleur": "#ad1457",
+ "source": "B3INFO.R216.26-27-CM.2.pdf (E. Incerti)",
+ "unites": [
+  {
+   "id": "u1",
+   "titre": "Sources et probabilités",
+   "resume": "Les quatre exigences d'une communication, source, alphabet, occurrences.",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "paires",
+     "q": "Associe chaque exigence de la communication au domaine qui la traite.",
+     "paires": [
+      [
+       "Fiable",
+       "Codage source (encodage/décodage)"
+      ],
+      [
+       "Compacte",
+       "Compression"
+      ],
+      [
+       "Robuste",
+       "Codage canal"
+      ],
+      [
+       "Sécurisée",
+       "Cryptographie"
+      ]
+     ],
+     "expl": "Le cours ne traite que les deux premiers : l'encodage/décodage et la compression."
+    },
+    {
+     "id": "q2",
+     "type": "qcm",
+     "q": "La compression élimine de la redondance ; le codage canal, lui…",
+     "choix": [
+      "ajoute de la redondance pour résister au bruit et aux pertes",
+      "supprime le bruit",
+      "chiffre les données",
+      "trie les symboles"
+     ],
+     "rep": 0,
+     "expl": "Compacte → on retire de la redondance ; robuste → on en ajoute."
+    },
+    {
+     "id": "q3",
+     "type": "carte",
+     "q": "Définis : source, événement, alphabet, symbole.",
+     "rep": "Une source est un processus qui génère une suite (finie ou non) d'événements ; chaque événement prend sa valeur dans un alphabet, ensemble de symboles. Ex. : un texte anglais est une source sur l'alphabet {a…z} (26 symboles)."
+    },
+    {
+     "id": "q4",
+     "type": "vf",
+     "q": "Pour la théorie de l'information, « é », « è » et « e » sont trois symboles différents.",
+     "rep": true,
+     "expl": "Les signes diacritiques (accents, ♯, ♭…) forment des symboles à part entière."
+    },
+    {
+     "id": "q5",
+     "type": "paires",
+     "q": "Associe chaque modèle de source à sa description.",
+     "paires": [
+      [
+       "Source aléatoire",
+       "Événements tous indépendants"
+      ],
+      [
+       "Source constante",
+       "Événements tous identiques, aucune incertitude"
+      ],
+      [
+       "Source markovienne d'ordre m",
+       "Événements corrélés par plages de longueur m"
+      ]
+     ],
+     "expl": "Un texte ASCII est une source markovienne d'ordre 8 sur l'alphabet binaire (1 symbole = 8 bits)."
+    },
+    {
+     "id": "q6",
+     "type": "vf",
+     "q": "Une source dont on reçoit les événements un par un doit être considérée comme aléatoire.",
+     "rep": true,
+     "expl": "Sans connaître la suite, on ne peut pas exploiter les corrélations. Un signal connu en entier est markovien d'ordre égal à sa longueur."
+    },
+    {
+     "id": "q7",
+     "type": "qcm",
+     "q": "S = « abracadabra » (L = 11). Probabilité de « a » ?",
+     "choix": [
+      "5/11 ≈ 0,45",
+      "1/5 = 0,2",
+      "5",
+      "1/11"
+     ],
+     "rep": 0,
+     "expl": "o(a) = 5 occurrences, p(a) = o(a)/L = 5/11. La somme des occurrences vaut L, la somme des probabilités vaut 1."
+    },
+    {
+     "id": "q8",
+     "type": "qcm",
+     "q": "Qu'est-ce qu'un histogramme pour une source ?",
+     "choix": [
+      "La distribution des occurrences (ou des probabilités) de chaque symbole",
+      "La liste ordonnée des événements",
+      "La taille de l'alphabet",
+      "Le code binaire de la source"
+     ],
+     "rep": 0,
+     "expl": "Il associe à chaque symbole α son nombre d'occurrences o(α) ou sa probabilité p(α)."
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "titre": "Information et codes",
+   "resume": "Quantité d'information, CLF, VLC, code préfixe, taux de compression.",
+   "questions": [
+    {
+     "id": "q9",
+     "type": "qcm",
+     "q": "Selon le cours, l'information portée par un événement est…",
+     "choix": [
+      "inversement proportionnelle à sa probabilité",
+      "proportionnelle à sa probabilité",
+      "indépendante de sa probabilité",
+      "toujours égale à 1 bit"
+     ],
+     "rep": 0,
+     "expl": "Ce qui est rare informe plus : la bille bleue parmi 17 rouges, les trains en retard, les lettres chères au Scrabble."
+    },
+    {
+     "id": "q10",
+     "type": "vf",
+     "q": "Pour des événements non indépendants, l'information globale est inférieure à la somme des informations de chaque événement.",
+     "rep": true,
+     "expl": "Une partie de l'information est redondante. Pour des événements indépendants, c'est exactement la somme."
+    },
+    {
+     "id": "q11",
+     "type": "qcm",
+     "q": "Au Scrabble, « whisky » vaut 36 points en français et 17 en anglais. Que montre cet exemple ?",
+     "choix": [
+      "La mesure objective de l'information dépend du contexte (la langue)",
+      "L'anglais compresse mieux",
+      "Les lettres rares valent moins",
+      "L'information subjective change"
+     ],
+     "rep": 0,
+     "expl": "K, W et Y sont rares en français : chères. L'information subjective du mot, elle, est la même."
+    },
+    {
+     "id": "q12",
+     "type": "qcm",
+     "q": "Combien de bits faut-il au minimum pour un code à longueur fixe sur 5 symboles ?",
+     "choix": [
+      "3",
+      "2",
+      "5",
+      "8"
+     ],
+     "rep": 0,
+     "expl": "2² = 4 < 5 ≤ 8 = 2³ : il faut 3 bits (et 3 des 8 codes restent inutilisés)."
+    },
+    {
+     "id": "q13",
+     "type": "saisie",
+     "q": "Code à longueur fixe minimal pour l'alphabet {a…z} (26 lettres) : combien de bits par symbole ?",
+     "rep": [
+      "5"
+     ],
+     "expl": "2⁴ = 16 < 26 ≤ 32 = 2⁵."
+    },
+    {
+     "id": "q14",
+     "type": "qcm",
+     "q": "Le code a = 00, b = 01, r = 10, c = 11, d = 000 pose problème. Pourquoi ?",
+     "choix": [
+      "Le code de a est préfixe de celui de d : le décodage est ambigu",
+      "Il est trop long",
+      "Il utilise trop de codes de 2 bits",
+      "d n'apparaît pas dans la source"
+     ],
+     "rep": 0,
+     "expl": "Avec 000, on ne sait pas s'il faut lire « a » puis autre chose, ou « d »."
+    },
+    {
+     "id": "q15",
+     "type": "carte",
+     "q": "Qu'est-ce qu'un VLC préfixe ?",
+     "rep": "Un code à longueur variable dans lequel aucun mot de code n'est le début (préfixe) d'un mot de code plus long. Il se décode sans ambiguïté."
+    },
+    {
+     "id": "q16",
+     "type": "qcm",
+     "q": "Lequel de ces codes est préfixe ?",
+     "choix": [
+      "00, 01, 100, 101, 110",
+      "0, 01, 10, 11",
+      "1, 10, 100, 1000",
+      "00, 01, 0, 11"
+     ],
+     "rep": 0,
+     "expl": "Les codes à 2 bits commencent par 0, ceux à 3 bits par 1 : aucun n'est préfixe d'un autre."
+    },
+    {
+     "id": "q17",
+     "type": "qcm",
+     "q": "Code 00, 01, 100, 101, 110 : quelle est sa longueur moyenne sur l'alphabet (5 symboles supposés équiprobables) ?",
+     "choix": [
+      "2,6 bits/symbole",
+      "2,2 bits/symbole",
+      "3 bits/symbole",
+      "2 bits/symbole"
+     ],
+     "rep": 0,
+     "expl": "(2·2 + 3·3) / 5 = 13/5 = 2,6. Cette longueur caractérise le code, pas une source particulière."
+    },
+    {
+     "id": "q18",
+     "type": "qcm",
+     "q": "Même code préfixe, mais on donne les codes courts à a (5 fois) et b (2 fois) plutôt qu'à d et c (1 fois chacun). Pour « abracadabra » on passe de 31 à…",
+     "choix": [
+      "26 bits",
+      "33 bits",
+      "23 bits",
+      "31 bits"
+     ],
+     "rep": 0,
+     "expl": "5·2 + 2·2 + 2·3 + 1·3 + 1·3 = 26. Il faut associer les codes les plus courts aux symboles les plus fréquents."
+    },
+    {
+     "id": "q19",
+     "type": "qcm",
+     "q": "Un VLC de longueur moyenne l₀ = 2,7 bps remplace un CLF de k = 3 bps. Quel est le taux de compression τ = l₀ / k ?",
+     "choix": [
+      "0,9 : gain de 10 %",
+      "1,1 : perte de 10 %",
+      "0,3 : gain de 70 %",
+      "2,7"
+     ],
+     "rep": 0,
+     "expl": "τ = 2,7 / 3 = 0,9 : on dit que le code compresse à 90 %, soit un gain de 10 %."
+    },
+    {
+     "id": "q20",
+     "type": "multi",
+     "q": "Quelles conclusions du cours sur les VLC sont exactes ?",
+     "choix": [
+      "Un VLC de longueur moyenne inférieure à k est compressif",
+      "Il faut un code préfixe pour garantir la réversibilité",
+      "Il faut associer les codes courts aux symboles fréquents",
+      "Un VLC est toujours plus court qu'un CLF sur toute source",
+      "La longueur moyenne d'un code dépend de la source à coder"
+     ],
+     "rep": [
+      0,
+      1,
+      2
+     ],
+     "expl": "Un code donne de mauvais résultats s'il est mal adapté à la source ; sa longueur moyenne est une caractéristique du code."
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "titre": "Code de Huffman",
+   "resume": "Construction de l'arbre, codage, décodage, performances.",
+   "questions": [
+    {
+     "id": "q21",
+     "type": "ordre",
+     "q": "Remets dans l'ordre la construction de l'arbre de Huffman.",
+     "items": [
+      "Ordonner les symboles par poids (occurrences)",
+      "Fusionner les deux arbres de poids minimum",
+      "Remplacer ces deux arbres par leur fusion, de poids la somme",
+      "Recommencer jusqu'à ne plus avoir qu'un arbre",
+      "Attribuer 0 aux branches de gauche et 1 à droite, de la racine aux feuilles"
+     ],
+     "expl": "Première passe : construction de l'arbre. Seconde passe : attribution des codes."
+    },
+    {
+     "id": "q22",
+     "type": "multi",
+     "q": "Quelles propriétés a le code de Huffman ?",
+     "choix": [
+      "C'est un code préfixe",
+      "Sa longueur moyenne est ≤ à celle de tout autre code préfixe pour la même séquence",
+      "Il est indépendant de la nature du signal",
+      "Il compresse toujours d'au moins 50 %",
+      "Il nécessite une source markovienne"
+     ],
+     "rep": [
+      0,
+      1,
+      2
+     ],
+     "expl": "Huffman est un code préfixe compact et universel. Son gain dépend de la distribution des probabilités."
+    },
+    {
+     "id": "q23",
+     "type": "paires",
+     "q": "Huffman sur « abracadabra » : associe chaque symbole à son code (cours).",
+     "paires": [
+      [
+       "a (5)",
+       "1"
+      ],
+      [
+       "b (2)",
+       "01"
+      ],
+      [
+       "r (2)",
+       "000"
+      ],
+      [
+       "c (1)",
+       "0010"
+      ],
+      [
+       "d (1)",
+       "0011"
+      ]
+     ],
+     "expl": "Le symbole le plus fréquent reçoit le code le plus court."
+    },
+    {
+     "id": "q24",
+     "type": "saisie",
+     "q": "Avec ces codes, combien de bits faut-il pour coder « abracadabra » ?",
+     "rep": [
+      "23"
+     ],
+     "expl": "5·1 + 2·2 + 2·3 + 1·4 + 1·4 = 23 bits, contre 33 en code fixe sur 3 bits."
+    },
+    {
+     "id": "q25",
+     "type": "qcm",
+     "q": "Taux de compression de Huffman sur « abracadabra » par rapport au CLF 3 bits ?",
+     "choix": [
+      "23/33 ≈ 70 % (gain 30 %)",
+      "23/88 ≈ 26 %",
+      "33/23",
+      "50 %"
+     ],
+     "rep": 0,
+     "expl": "23/33 ≈ 0,697. Par rapport à l'ASCII (8 bits/symbole, 88 bits), on tombe à ≈ 26 %."
+    },
+    {
+     "id": "q26",
+     "type": "ordre",
+     "q": "Remets dans l'ordre le décodage de Huffman.",
+     "items": [
+      "Construire l'arbre à partir de la table",
+      "Se placer à la racine",
+      "Lire un bit : 0 → branche gauche, 1 → branche droite",
+      "Sur une feuille : émettre le symbole et revenir à la racine"
+     ],
+     "expl": "On descend bit par bit ; chaque feuille atteinte donne un symbole."
+    },
+    {
+     "id": "q27",
+     "type": "qcm",
+     "q": "S1 : occurrences a = 4, b = 2, c = 1, d = 1 (L = 8). Longueur moyenne du code de Huffman ?",
+     "choix": [
+      "1,75 bit/symbole",
+      "2 bits/symbole",
+      "1,5 bit/symbole",
+      "2,25 bits/symbole"
+     ],
+     "rep": 0,
+     "expl": "Codes de longueurs 1, 2, 3, 3 : (4·1 + 2·2 + 1·3 + 1·3) / 8 = 14/8 = 1,75, contre 2 bits en code fixe."
+    },
+    {
+     "id": "q28",
+     "type": "qcm",
+     "q": "S2 : occurrences a = b = c = d = 2. Que fait Huffman ?",
+     "choix": [
+      "Tous les codes font 2 bits : aucune compression",
+      "Il compresse à 50 %",
+      "Il donne un code de 1 bit à a",
+      "Il échoue"
+     ],
+     "rep": 0,
+     "expl": "Sur une distribution équiprobable, aucune compression n'est possible."
+    },
+    {
+     "id": "q29",
+     "type": "qcm",
+     "q": "« babar_le_barbare_malabar » (24 symboles, 7 symboles distincts). Taille du CLF minimal ?",
+     "choix": [
+      "3 bits/symbole, soit 72 bits",
+      "8 bits/symbole, soit 192 bits",
+      "7 bits/symbole",
+      "2 bits/symbole"
+     ],
+     "rep": 0,
+     "expl": "4 < 7 ≤ 8 : 3 bits. Huffman y fait 63 bits (≈ 2,63 bps), soit τ = 0,875."
+    },
+    {
+     "id": "q30",
+     "type": "vf",
+     "q": "Le code de Shannon-Fano repose, comme Huffman, sur le tri des symboles par occurrences.",
+     "rep": true,
+     "expl": "Tous ces algorithmes partent du même principe : le tri par occurrences des symboles de la source."
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "titre": "Décorrélation différentielle",
+   "resume": "Distributions favorables, signal différentiel, DPCM, paradigmes.",
+   "questions": [
+    {
+     "id": "q31",
+     "type": "qcm",
+     "q": "Pour quelle distribution Huffman est-il le plus efficace ?",
+     "choix": [
+      "Très inhomogène : peu de symboles très fréquents, beaucoup de rares",
+      "Équiprobable",
+      "Uniforme sur 256 valeurs",
+      "Aléatoire"
+     ],
+     "rep": 0,
+     "expl": "L'idéal : p = 1/2, 1/4, 1/8, …. À l'inverse, une distribution équiprobable n'est pas compressible."
+    },
+    {
+     "id": "q32",
+     "type": "carte",
+     "q": "Comment construit-on le signal différentiel δS de S = e₀|e₁|…|eₙ ?",
+     "rep": "On garde e₀ tel quel, puis on remplace chaque eᵢ (i > 0) par δᵢ = eᵢ − eᵢ₋₁. Comme les voisins sont proches, les δᵢ restent proches de 0."
+    },
+    {
+     "id": "q33",
+     "type": "saisie",
+     "q": "Signal 10, 12, 13, 13, 11. Écris son signal différentiel (valeurs séparées par des virgules).",
+     "rep": [
+      "10,2,1,0,-2",
+      "10, 2, 1, 0, -2",
+      "10,2,1,0,−2"
+     ],
+     "expl": "On garde 10, puis 12−10 = 2, 13−12 = 1, 13−13 = 0, 11−13 = −2."
+    },
+    {
+     "id": "q34",
+     "type": "qcm",
+     "q": "Quelle forme prend l'histogramme d'un signal différentiel de son ou d'image ?",
+     "choix": [
+      "Une gaussienne centrée sur 0",
+      "Une distribution uniforme",
+      "Deux pics aux extrémités",
+      "Un histogramme vide"
+     ],
+     "rep": 0,
+     "expl": "Beaucoup de valeurs proches de 0, très fréquentes, et beaucoup de valeurs rares : idéal pour Huffman."
+    },
+    {
+     "id": "q35",
+     "type": "qcm",
+     "q": "Que signifie DPCM ?",
+     "choix": [
+      "Differential Pulse Code Modulation",
+      "Digital Pixel Compression Method",
+      "Direct Prefix Code Mapping",
+      "Discrete Phase Coding Model"
+     ],
+     "rep": 0,
+     "expl": "Codage différentiel intégré à l'encodage du son (formats sans perte wav, aiff)."
+    },
+    {
+     "id": "q36",
+     "type": "qcm",
+     "q": "Codage différentiel + Huffman sur du son : quel gain sans perte annonce le cours ?",
+     "choix": [
+      "De l'ordre de 25 %",
+      "De l'ordre de 90 %",
+      "De l'ordre de 1 %",
+      "Aucun"
+     ],
+     "rep": 0,
+     "expl": "Environ 25 %, et moins si le signal est complexe ou bruité (death-metal vs sonate pour piano)."
+    },
+    {
+     "id": "q37",
+     "type": "vf",
+     "q": "Le codage différentiel compresse les données à lui seul.",
+     "rep": false,
+     "expl": "Il n'est pas compressif : il prépare le signal pour le traitement suivant. Le compresseur (Huffman…) arrive en toute dernière étape."
+    },
+    {
+     "id": "q38",
+     "type": "vf",
+     "q": "Le codage différentiel est bien adapté aux données texte.",
+     "rep": false,
+     "expl": "Le texte n'a pas de corrélations locales directement exploitables de cette façon. Il convient aux signaux physiques (son, image)."
+    },
+    {
+     "id": "q39",
+     "type": "qcm",
+     "q": "Image RGB → image différentielle : l'entropie H passe de 7,66 à…",
+     "choix": [
+      "3,90",
+      "7,66",
+      "0,5",
+      "12"
+     ],
+     "rep": 0,
+     "expl": "La distribution se « normalise » : beaucoup moins de bits nécessaires par pixel."
+    },
+    {
+     "id": "q40",
+     "type": "paires",
+     "q": "Associe chaque paradigme de compression à sa formule.",
+     "paires": [
+      [
+       "1er paradigme (VLC)",
+       "Ce qui est rare est cher, et inversement"
+      ],
+      [
+       "2nd paradigme (dictionnaire)",
+       "Acheter en gros est plus économique qu'au détail"
+      ]
+     ],
+     "expl": "Le premier indexe le coût d'un symbole sur sa fréquence ; le second code des paquets d'événements les plus longs possibles avec un code fixe."
+    },
+    {
+     "id": "q41",
+     "type": "vf",
+     "q": "Un signal bruité est moins compressible.",
+     "rep": true,
+     "expl": "Le bruit rapproche la distribution de l'équiprobabilité. L'éliminer améliore à la fois la qualité et la compression."
+    }
+   ]
+  }
+ ]
+}

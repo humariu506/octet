@@ -1,0 +1,660 @@
+{
+ "format": "octet-cours/1",
+ "id": "optim-cm2",
+ "matiere": "Optimisation pour l'aide à la décision",
+ "titre": "CM2 · Programmation linéaire",
+ "court": "Optim · CM2",
+ "couleur": "#0d7f5a",
+ "source": "programmation-lineaire.pdf",
+ "unites": [
+  {
+   "id": "u1",
+   "titre": "Modéliser",
+   "resume": "Variables, contraintes, objectif ; ce qui est linéaire ou non.",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "qcm",
+     "q": "Boulanger : brioches (3 kg farine, 1 kg beurre, 1 h four, 50 €), croissants (1, 2, 1, 40 €), pains au chocolat (1, 3, 1, 50 €). Quel est l'objectif ?",
+     "choix": [
+      "maximiser 50x + 40y + 50z",
+      "minimiser 50x + 40y + 50z",
+      "maximiser 3x + y + z",
+      "maximiser x + y + z"
+     ],
+     "rep": 0,
+     "expl": "On maximise le bénéfice du jour : 50x + 40y + 50z, avec x, y, z les nombres de fournées."
+    },
+    {
+     "id": "q2",
+     "type": "saisie",
+     "q": "Même boulanger : beurre 1 kg (brioches), 2 kg (croissants), 3 kg (pains au chocolat) ; 10 kg disponibles. Écris la contrainte du beurre sans espaces, avec <= (ex. de forme : 4x+5y+6z<=7).",
+     "rep": [
+      "x+2y+3z<=10",
+      "x+2y+3z≤10"
+     ],
+     "expl": "Beurre : 1 kg par fournée de brioches, 2 pour les croissants, 3 pour les pains au chocolat : x + 2y + 3z ≤ 10."
+    },
+    {
+     "id": "q3",
+     "type": "multi",
+     "q": "Lesquelles de ces expressions ne peuvent PAS apparaître telles quelles dans un programme linéaire ?",
+     "choix": [
+      "x · y",
+      "x²",
+      "x < 5 (inégalité stricte)",
+      "|x − y|",
+      "3x + 2y ≤ 12",
+      "x − y = 1"
+     ],
+     "rep": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expl": "Interdits : produits, carrés, valeurs absolues ou max (sauf astuce), inégalités strictes, 1/x, « si… alors ». Autorisés : sommes de variables multipliées par des constantes, avec ≤, = ou ≥."
+    },
+    {
+     "id": "q4",
+     "type": "paires",
+     "q": "Associe chaque situation au type de contrainte.",
+     "paires": [
+      [
+       "Ressource limitée",
+       "≤"
+      ],
+      [
+       "Besoin à couvrir",
+       "≥"
+      ],
+      [
+       "Conservation ou composition",
+       "="
+      ]
+     ],
+     "expl": "Stock → ≤ ; besoin minimal → ≥ ; ce qui part = ce qui arrive, ou la somme des parts = le tout → =."
+    },
+    {
+     "id": "q5",
+     "type": "qcm",
+     "q": "Régime : pain (a portions, 7 g de protéines) et fromage (b portions, 14 g). Le repas doit apporter au moins 70 g de protéines. Contrainte ?",
+     "choix": [
+      "7a + 14b ≥ 70",
+      "7a + 14b ≤ 70",
+      "a + b ≥ 70",
+      "7a + 14b = 70"
+     ],
+     "rep": 0,
+     "expl": "Un besoin à couvrir donne une inégalité ≥."
+    },
+    {
+     "id": "q6",
+     "type": "qcm",
+     "q": "Transport : l'usine 1 produit 40 t, envoyées vers 3 magasins (x₁₁, x₁₂, x₁₃). Contrainte ?",
+     "choix": [
+      "x₁₁ + x₁₂ + x₁₃ = 40",
+      "x₁₁ + x₁₂ + x₁₃ ≥ 40",
+      "x₁₁ · x₁₂ · x₁₃ = 40",
+      "x₁₁ + x₂₁ = 40"
+     ],
+     "rep": 0,
+     "expl": "C'est une conservation : tout ce que produit l'usine 1 part vers les magasins."
+    },
+    {
+     "id": "q7",
+     "type": "ordre",
+     "q": "Remets dans l'ordre la recette de modélisation.",
+     "items": [
+      "Variables : que décide-t-on, quelle unité ?",
+      "Objectif : que maximise-t-on ou minimise-t-on ?",
+      "Contraintes : ressources, demandes, proportions",
+      "Signes : variables ≥ 0, entières si on ne peut pas fractionner",
+      "Vérifier : unités cohérentes, solution plausible"
+     ],
+     "expl": "Variables → objectif → contraintes → signes → vérification."
+    },
+    {
+     "id": "q8",
+     "type": "qcm",
+     "q": "Menuisier : chaque tranche de 100 € de publicité (a₁) augmente le marché des tables de 1. Le marché était x ≤ 6. Nouvelle contrainte ?",
+     "choix": [
+      "x − a₁ ≤ 6",
+      "x + a₁ ≤ 6",
+      "x ≤ 6 · a₁",
+      "x − 100a₁ ≤ 6"
+     ],
+     "rep": 0,
+     "expl": "Demande autorisée : x ≤ 6 + a₁, soit x − a₁ ≤ 6. Et l'objectif perd 100a₁ €."
+    },
+    {
+     "id": "q9",
+     "type": "qcm",
+     "q": "Découpe : 70 h disponibles, plus h₁ heures supplémentaires. Comment écrire la contrainte 6x + y + 2z ≤ 70 + h₁ en programme linéaire ?",
+     "choix": [
+      "6x + y + 2z − h₁ ≤ 70",
+      "6x + y + 2z + h₁ ≤ 70",
+      "6x + y + 2z ≤ 70h₁",
+      "h₁ ≤ 70"
+     ],
+     "rep": 0,
+     "expl": "On passe les variables à gauche : 6x + y + 2z − h₁ ≤ 70, avec en plus h₁ ≤ 5 et −25h₁ dans l'objectif."
+    },
+    {
+     "id": "q10",
+     "type": "vf",
+     "q": "Un problème de décision (oui/non) est directement un programme linéaire.",
+     "rep": false,
+     "expl": "Un problème de décision n'a pas d'objectif : ce n'est pas un programme linéaire tel quel."
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "titre": "Géométrie et sommets",
+   "resume": "Polyèdre, lignes de niveau, sommet optimal, contraintes saturées.",
+   "questions": [
+    {
+     "id": "q11",
+     "type": "carte",
+     "q": "Quel théorème justifie qu'on ne compare que les sommets ?",
+     "rep": "Si un programme linéaire a une solution optimale, il en a une en un sommet du polyèdre admissible."
+    },
+    {
+     "id": "q12",
+     "type": "qcm",
+     "q": "En 3 variables, un sommet du polyèdre est…",
+     "choix": [
+      "L'intersection de 3 plans : 3 contraintes saturées",
+      "N'importe quel point admissible",
+      "Le centre du polyèdre",
+      "L'intersection de 2 plans"
+     ],
+     "rep": 0,
+     "expl": "Un sommet sature n contraintes (ici 3) parmi les 6 (3 ressources + 3 signes) et vérifie les autres."
+    },
+    {
+     "id": "q13",
+     "type": "qcm",
+     "q": "Boulanger à 3 produits : quel est le plan optimal ?",
+     "choix": [
+      "(3, 2, 1) pour 280 €",
+      "(3, 3, 0) pour 270 €",
+      "(4, 0, 0) pour 200 €",
+      "(13/4, 0, 9/4) pour 275 €"
+     ],
+     "rep": 0,
+     "expl": "Le sommet G = (3, 2, 1) sature farine, beurre et four : bénéfice 280 €. Pour toute valeur plus grande, la fibre est vide."
+    },
+    {
+     "id": "q14",
+     "type": "ordre",
+     "q": "Méthode graphique à 2 variables : remets les étapes dans l'ordre.",
+     "items": [
+      "Tracer les contraintes (demi-plans)",
+      "Trouver les sommets de la région admissible",
+      "Faire glisser une ligne de niveau de l'objectif"
+     ],
+     "expl": "On trace, on calcule les sommets, puis on fait avancer la droite 50x + 40y = c jusqu'au dernier contact."
+    },
+    {
+     "id": "q15",
+     "type": "qcm",
+     "q": "Pour savoir de quel côté d'une droite se trouve le demi-plan admissible, que fait-on ?",
+     "choix": [
+      "On teste l'origine",
+      "On prend le côté au-dessus",
+      "On calcule la pente",
+      "On teste le point (1, 1)"
+     ],
+     "rep": 0,
+     "expl": "On teste un point simple, en général l'origine : si (0, 0) vérifie l'inégalité, c'est ce côté."
+    },
+    {
+     "id": "q16",
+     "type": "saisie",
+     "q": "Sans pains au chocolat : farine 3x + y = 12 et four x + y = 6. Donne le sommet B sous la forme (x,y).",
+     "rep": [
+      "(3,3)",
+      "3,3"
+     ],
+     "expl": "En soustrayant : 2x = 6, donc x = 3 puis y = 3. Bénéfice 50·3 + 40·3 = 270 €."
+    },
+    {
+     "id": "q17",
+     "type": "qcm",
+     "q": "À l'optimum B = (3, 3), le beurre (x + 2y ≤ 10) est utilisé à 9 kg sur 10. Que rapporterait 1 kg de beurre en plus ?",
+     "choix": [
+      "Rien : la contrainte n'est pas saturée",
+      "+50 €",
+      "+5 €",
+      "+40 €"
+     ],
+     "rep": 0,
+     "expl": "Une contrainte non saturée a de la marge : plus de beurre ne change pas l'optimum. Ce sont la farine et le four qui limitent."
+    },
+    {
+     "id": "q18",
+     "type": "qcm",
+     "q": "Avec 1 kg de farine en plus (3x + y ≤ 13), le sommet devient (3,5 ; 2,5). Quel gain ?",
+     "choix": [
+      "+5 € (275 €)",
+      "+50 € (320 €)",
+      "0 €",
+      "+10 € (280 €)"
+     ],
+     "rep": 0,
+     "expl": "50 · 3,5 + 40 · 2,5 = 275 € : +5 €. C'est le prix dual de la farine."
+    },
+    {
+     "id": "q19",
+     "type": "paires",
+     "q": "Associe chaque situation à sa description.",
+     "paires": [
+      [
+       "Infaisable",
+       "Région admissible vide"
+      ],
+      [
+       "Non borné",
+       "L'objectif croît sans limite"
+      ],
+      [
+       "Infinité de maxima",
+       "Objectif parallèle à une arête optimale"
+      ]
+     ],
+     "expl": "Trois cas particuliers à reconnaître, que le solveur signale par son statut."
+    },
+    {
+     "id": "q20",
+     "type": "vf",
+     "q": "Les plans de production de bénéfice exactement c forment un plan de l'espace ; sa section avec le polyèdre s'appelle la fibre.",
+     "rep": true,
+     "expl": "En augmentant c, la fibre se déplace et rétrécit jusqu'à se réduire à un point : le sommet optimal."
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "titre": "Formes canonique et standard",
+   "resume": "Les cinq règles, variables d'écart.",
+   "questions": [
+    {
+     "id": "q21",
+     "type": "carte",
+     "q": "Écris la forme canonique d'un programme linéaire.",
+     "rep": "maximiser c · x sous Ax ≤ b et x ≥ 0, avec x ∈ ℝⁿ et A une matrice à m lignes (une par contrainte) et n colonnes."
+    },
+    {
+     "id": "q22",
+     "type": "paires",
+     "q": "Mise sous forme canonique : associe l'énoncé à sa réécriture.",
+     "paires": [
+      [
+       "minimiser f",
+       "maximiser −f"
+      ],
+      [
+       "a · x ≥ b",
+       "−a · x ≤ −b"
+      ],
+      [
+       "a · x = b",
+       "a · x ≤ b et −a · x ≤ −b"
+      ],
+      [
+       "x ≤ 0",
+       "remplacer x par −x′ avec x′ ≥ 0"
+      ],
+      [
+       "x de signe quelconque",
+       "x = x⁺ − x⁻ avec x⁺, x⁻ ≥ 0"
+      ]
+     ],
+     "expl": "Les cinq règles changent l'écriture, pas le problème."
+    },
+    {
+     "id": "q23",
+     "type": "qcm",
+     "q": "Comment réécrire x + 2y ≥ 4 en forme canonique ?",
+     "choix": [
+      "−x − 2y ≤ −4",
+      "x + 2y ≤ 4",
+      "−x − 2y ≥ −4",
+      "x + 2y ≤ −4"
+     ],
+     "rep": 0,
+     "expl": "On multiplie par −1, ce qui inverse le sens de l'inégalité."
+    },
+    {
+     "id": "q24",
+     "type": "qcm",
+     "q": "Que représente une variable d'écart eᵢ en forme standard ?",
+     "choix": [
+      "La quantité de ressource non utilisée",
+      "Le prix d'une ressource",
+      "Une variable entière",
+      "L'erreur d'arrondi"
+     ],
+     "rep": 0,
+     "expl": "aᵢ · x + eᵢ = bᵢ avec eᵢ ≥ 0 : eᵢ est la marge restante sur la contrainte i."
+    },
+    {
+     "id": "q25",
+     "type": "qcm",
+     "q": "Forme standard avec n variables et m contraintes : combien de variables et d'équations ?",
+     "choix": [
+      "n + m variables, m équations",
+      "n variables, m équations",
+      "n + m variables, n + m équations",
+      "m variables, n équations"
+     ],
+     "rep": 0,
+     "expl": "On ajoute une variable d'écart par contrainte : n + m variables pour m équations."
+    },
+    {
+     "id": "q26",
+     "type": "qcm",
+     "q": "Boulanger à 2 variables en B = (3, 3) : quelles variables d'écart sont nulles ?",
+     "choix": [
+      "e₁ (farine) et e₃ (four)",
+      "e₂ (beurre) seule",
+      "Aucune",
+      "e₁, e₂ et e₃"
+     ],
+     "rep": 0,
+     "expl": "Farine et four sont saturés : e₁ = e₃ = 0, et e₂ = 1 (le kilo de beurre restant). Un sommet = n variables nulles sur n + m."
+    },
+    {
+     "id": "q27",
+     "type": "vf",
+     "q": "Une variable libre z se remplace par z⁺ − z⁻ avec z⁺, z⁻ ≥ 0.",
+     "rep": true,
+     "expl": "Tout réel s'écrit comme différence de deux réels positifs."
+    },
+    {
+     "id": "q28",
+     "type": "saisie",
+     "q": "Combien de sommets au plus pour m = n = 3 ? (on choisit n contraintes saturées parmi m + n)",
+     "rep": [
+      "20"
+     ],
+     "expl": "C(6, 3) = 20. Pour m = n = 50, c'est déjà environ 10²⁹ : trop pour tous les calculer."
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "titre": "Le simplexe",
+   "resume": "Variable entrante, test du quotient, pivot.",
+   "questions": [
+    {
+     "id": "q29",
+     "type": "qcm",
+     "q": "Quelle est l'idée de Dantzig (1947) ?",
+     "choix": [
+      "Passer d'un sommet à un sommet voisin qui améliore l'objectif, jusqu'à ce qu'aucun voisin ne soit meilleur",
+      "Calculer tous les sommets puis comparer",
+      "Arrondir la solution réelle",
+      "Parcourir l'intérieur du polyèdre"
+     ],
+     "rep": 0,
+     "expl": "On se déplace le long des arêtes, un pivot à la fois, sans jamais construire le polyèdre."
+    },
+    {
+     "id": "q30",
+     "type": "ordre",
+     "q": "Remets dans l'ordre une itération du simplexe.",
+     "items": [
+      "Choisir la variable entrante : coefficient le plus négatif de la ligne z",
+      "Choisir la variable sortante : plus petit quotient valeur ÷ coefficient (> 0)",
+      "Pivoter : diviser la ligne du pivot, annuler le reste de la colonne"
+     ],
+     "expl": "Entrante, sortante, pivot. Un pivot = un pas le long d'une arête."
+    },
+    {
+     "id": "q31",
+     "type": "qcm",
+     "q": "Quand le simplexe s'arrête-t-il ?",
+     "choix": [
+      "Quand il n'y a plus de coefficient négatif dans la ligne z",
+      "Quand toutes les variables d'écart sont nulles",
+      "Après n itérations",
+      "Quand la ligne z est nulle"
+     ],
+     "rep": 0,
+     "expl": "Plus aucun coefficient négatif : aucune arête issue du sommet n'améliore l'objectif, c'est l'optimum."
+    },
+    {
+     "id": "q32",
+     "type": "qcm",
+     "q": "Colonne entrante : coefficients 2, 2, 0 ; valeurs 4, 14, 14. Quelle ligne sort ?",
+     "choix": [
+      "La ligne 1 (4 ÷ 2 = 2)",
+      "La ligne 2 (14 ÷ 2 = 7)",
+      "La ligne 3 (14 ÷ 0)",
+      "Aucune"
+     ],
+     "rep": 0,
+     "expl": "On ignore les coefficients ≤ 0 et on prend le plus petit quotient : 2 (ligne 1). On s'arrête à la première contrainte rencontrée."
+    },
+    {
+     "id": "q33",
+     "type": "vf",
+     "q": "Dans le test du quotient, on ignore les lignes dont le coefficient dans la colonne entrante est nul ou négatif.",
+     "rep": true,
+     "expl": "Ces contraintes ne limitent pas l'augmentation de la variable entrante."
+    },
+    {
+     "id": "q34",
+     "type": "qcm",
+     "q": "Dans l'exemple 3D du cours, l'optimum est x = (2, 8, 1), z = 21. Combien de sommets le simplexe a-t-il visités sur les 7 du polyèdre ?",
+     "choix": [
+      "5",
+      "7",
+      "2",
+      "1"
+     ],
+     "rep": 0,
+     "expl": "S0 → S1 → S2 → S3 → S4 : 5 sommets visités sur 7. Le polyèdre n'apparaît qu'à la fin."
+    },
+    {
+     "id": "q35",
+     "type": "carte",
+     "q": "Que sont les coefficients 7/4, 3/4, 1/4 sous e₁, e₂, e₃ dans la ligne z finale ?",
+     "rep": "Les prix duals : le gain sur l'objectif par unité de ressource supplémentaire (valable pour de petites variations)."
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "titre": "SciPy, entiers et relaxation",
+   "resume": "linprog, milp, statuts, pièges ; écart entre relaxation et entiers.",
+   "questions": [
+    {
+     "id": "q36",
+     "type": "qcm",
+     "q": "`linprog` minimise. Comment maximiser c · x ?",
+     "choix": [
+      "Passer −c, puis prendre −res.fun",
+      "Passer c et lire res.fun",
+      "Ajouter maximize=True",
+      "Passer 1/c"
+     ],
+     "rep": 0,
+     "expl": "Piège classique : oublier le signe. On donne −c et on change le signe du résultat."
+    },
+    {
+     "id": "q37",
+     "type": "paires",
+     "q": "Associe chaque élément du programme à l'argument de `linprog`.",
+     "paires": [
+      [
+       "Ax ≤ b",
+       "A_ub, b_ub"
+      ],
+      [
+       "Ax = b",
+       "A_eq, b_eq"
+      ],
+      [
+       "x ≥ 0",
+       "bounds, (0, None) par défaut"
+      ],
+      [
+       "x entier",
+       "milp avec integrality"
+      ]
+     ],
+     "expl": "A_ub ne contient que des ≤ : un ≥ se multiplie par −1."
+    },
+    {
+     "id": "q38",
+     "type": "paires",
+     "q": "Associe la valeur de `res.status` à sa signification.",
+     "paires": [
+      [
+       "0",
+       "Optimal"
+      ],
+      [
+       "1",
+       "Limite d'itérations"
+      ],
+      [
+       "2",
+       "Infaisable"
+      ],
+      [
+       "3",
+       "Non borné"
+      ],
+      [
+       "4",
+       "Difficulté numérique"
+      ]
+     ],
+     "expl": "Toujours tester res.status avant d'utiliser res.x (qui vaut None si infaisable)."
+    },
+    {
+     "id": "q39",
+     "type": "qcm",
+     "q": "Pour une variable libre dans `linprog`, quelle borne donner ?",
+     "choix": [
+      "(None, None)",
+      "(0, None)",
+      "(0, 0)",
+      "Rien : c'est le défaut"
+     ],
+     "rep": 0,
+     "expl": "Par défaut bounds vaut (0, None), donc x ≥ 0. Une variable libre demande (None, None)."
+    },
+    {
+     "id": "q40",
+     "type": "qcm",
+     "q": "Que contient `res.slack` ?",
+     "choix": [
+      "La ressource restante sur chaque contrainte ≤",
+      "Les prix duals",
+      "Le nombre d'itérations",
+      "L'écart à l'optimum entier"
+     ],
+     "rep": 0,
+     "expl": "Pâtissier : [0, 0, 357.1] → il reste 357 g de chocolat. Les prix duals sont dans res.ineqlin.marginals."
+    },
+    {
+     "id": "q41",
+     "type": "qcm",
+     "q": "Dans `milp`, que signifie integrality=1 pour une variable ?",
+     "choix": [
+      "La variable doit être entière",
+      "La variable vaut 1",
+      "La variable est binaire",
+      "La variable est continue"
+     ],
+     "rep": 0,
+     "expl": "0 = continue, 1 = entière. Pour du 0/1, on ajoute bounds=Bounds(0, 1)."
+    },
+    {
+     "id": "q42",
+     "type": "vf",
+     "q": "En maximisation, la relaxation linéaire donne toujours une borne supérieure de l'optimum entier.",
+     "rep": true,
+     "expl": "Elle autorise plus de solutions. Pâtissier : 26,43 € (relaxation) contre 26,20 € (entiers)."
+    },
+    {
+     "id": "q43",
+     "type": "vf",
+     "q": "Arrondir la solution de la relaxation donne toujours une bonne solution entière.",
+     "rep": false,
+     "expl": "Le point arrondi peut sortir de la région admissible ou rester loin de l'optimum entier (exemple : relaxation n − 1, optimum entier 0)."
+    },
+    {
+     "id": "q44",
+     "type": "qcm",
+     "q": "Stable maximum sur le graphe complet K₅ : que donnent la relaxation et le programme entier ?",
+     "choix": [
+      "5/2 et 1",
+      "1 et 1",
+      "5 et 1",
+      "5/2 et 5/2"
+     ],
+     "rep": 0,
+     "expl": "xᵢ = 1/2 partout vérifie chaque arête (1/2 + 1/2 ≤ 1) : valeur 5/2. En entiers, un seul sommet. Arrondir ne sert à rien."
+    },
+    {
+     "id": "q45",
+     "type": "qcm",
+     "q": "Boulanger industriel (quantités en centaines) : relaxation 29 010 €, entiers 29 000 €. Que retenir ?",
+     "choix": [
+      "Quand les quantités sont grandes devant une unité, arrondir coûte peu",
+      "La relaxation est toujours exacte",
+      "Il faut toujours utiliser milp",
+      "L'arrondi supérieur est admissible"
+     ],
+     "rep": 0,
+     "expl": "Écart de 0,03 %. Mais arrondir bêtement (351, 99, 151) n'est pas admissible."
+    },
+    {
+     "id": "q46",
+     "type": "paires",
+     "q": "Problèmes de la séance 1 : associe chacun à sa formulation.",
+     "paires": [
+      [
+       "Plus court chemin",
+       "Programme linéaire exact (flot), sommets entiers"
+      ],
+      [
+       "Pâtissier",
+       "Variables entières"
+      ],
+      [
+       "Sac à dos 0/1",
+       "Variables 0/1"
+      ],
+      [
+       "Voyageur de commerce",
+       "Nombre exponentiel de contraintes"
+      ]
+     ],
+     "expl": "Les trois derniers sont des programmes en nombres entiers ; le TSP a besoin de 2ⁿ − 2 contraintes anti-sous-tours."
+    },
+    {
+     "id": "q47",
+     "type": "vf",
+     "q": "Pour le problème d'affectation, la solution du simplexe est directement entière.",
+     "rep": true,
+     "expl": "Les sommets de ce polyèdre sont tous des affectations (résultat admis) : relaxation et entiers coïncident (13 €)."
+    },
+    {
+     "id": "q48",
+     "type": "vf",
+     "q": "On peut comparer deux flottants issus d'un solveur avec ==.",
+     "rep": false,
+     "expl": "Utiliser round ou np.isclose, jamais ==."
+    }
+   ]
+  }
+ ]
+}

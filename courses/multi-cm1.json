@@ -1,0 +1,504 @@
+{
+ "format": "octet-cours/1",
+ "id": "multi-cm1",
+ "matiere": "Multimédia & information numérique",
+ "titre": "CM1 · Signal & perception",
+ "court": "Multimédia · CM1",
+ "couleur": "#3949ab",
+ "source": "INFO3.R5-12-2025-CM.1.pdf (E. Incerti)",
+ "unites": [
+  {
+   "id": "u1",
+   "titre": "Cadre général",
+   "resume": "Codec, standard, norme, format, conteneur ; chaîne de traitement.",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "paires",
+     "q": "Associe chaque terme à sa définition.",
+     "paires": [
+      [
+       "Format",
+       "Structure interne des données d'échange"
+      ],
+      [
+       "Norme",
+       "Référence internationale de mise en œuvre du standard"
+      ],
+      [
+       "Standard",
+       "Description et préconisations pour les CoDec"
+      ],
+      [
+       "CoDec",
+       "Enchaînement de briques logicielles paramétrables"
+      ]
+     ],
+     "expl": "Codec < Standard < Norme < Format."
+    },
+    {
+     "id": "q2",
+     "type": "qcm",
+     "q": "Lequel de ces fichiers est un conteneur multimédia ?",
+     "choix": [
+      "mkv",
+      "jpg",
+      "mp3",
+      "png"
+     ],
+     "rep": 0,
+     "expl": "Un conteneur regroupe vidéo, audio, texte et métadonnées (menus…) : mkv, avi, QuickTime, Ogg."
+    },
+    {
+     "id": "q3",
+     "type": "qcm",
+     "q": "D'après le cours, les codecs PNG et GIF sont plus proches de…",
+     "choix": [
+      "zip",
+      "JPEG",
+      "mp3",
+      "MPEG"
+     ],
+     "rep": 0,
+     "expl": "PNG et GIF sont sans perte, comme zip. Dans son principe, le codec JPEG ressemble beaucoup plus à mp3."
+    },
+    {
+     "id": "q4",
+     "type": "vf",
+     "q": "Un fichier TIFF peut contenir un peu n'importe quoi : c'est déjà un conteneur.",
+     "rep": true,
+     "expl": "Tagged Image File Format : il peut embarquer des données de natures et de compressions différentes."
+    },
+    {
+     "id": "q5",
+     "type": "ordre",
+     "q": "Remets dans l'ordre la chaîne JPEG-Baseline.",
+     "items": [
+      "Conversion RGB → YUV/YCbCr",
+      "Découpage en blocs 8×8",
+      "Transformation FDCT",
+      "Quantification (matrice)",
+      "Codage de Huffman"
+     ],
+     "expl": "Les coefficients DC sont codés par différence entre blocs, les AC à part, puis tout passe dans Huffman."
+    },
+    {
+     "id": "q6",
+     "type": "multi",
+     "q": "Quels sont des fondements techniques des formats multimédia cités dans le cours ?",
+     "choix": [
+      "Analyse psycho-sensorielle",
+      "Décorrélation / prédiction",
+      "Transformation fréquentielle",
+      "Codage entropique",
+      "Chiffrement RSA",
+      "Compilation juste-à-temps"
+     ],
+     "rep": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expl": "Il faut aussi citer la quantification/filtrage et le codage par dictionnaires (LUT)."
+    },
+    {
+     "id": "q7",
+     "type": "qcm",
+     "q": "Tous les formats vidéo utilisent à peu près les mêmes CoDec, hérités…",
+     "choix": [
+      "du MPEG, lui-même basé sur JPEG",
+      "du GIF",
+      "du zip",
+      "du MIDI"
+     ],
+     "rep": 0,
+     "expl": "D'où l'importance de bien comprendre JPEG."
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "titre": "Lumière et vision",
+   "resume": "Spectre visible, œil, cerveau et ses faiblesses.",
+   "questions": [
+    {
+     "id": "q8",
+     "type": "qcm",
+     "q": "Quelle est l'étendue du spectre visible ?",
+     "choix": [
+      "Du violet (≈ 400 nm) au rouge (≈ 700 nm)",
+      "Du rouge (400 nm) au violet (700 nm)",
+      "De 20 Hz à 20 kHz",
+      "De 100 nm à 1000 nm"
+     ],
+     "rep": 0,
+     "expl": "La couleur d'une lumière dépend de la longueur d'onde de ses photons."
+    },
+    {
+     "id": "q9",
+     "type": "paires",
+     "q": "Associe chaque objet à son comportement face à la lumière.",
+     "paires": [
+      [
+       "Objet noir",
+       "Absorbe toutes les longueurs d'onde visibles"
+      ],
+      [
+       "Objet blanc",
+       "N'absorbe aucune longueur d'onde visible"
+      ],
+      [
+       "Objet coloré",
+       "Renvoie la partie non absorbée du spectre"
+      ]
+     ],
+     "expl": "La couleur d'un objet est la partie du spectre qu'il n'absorbe pas."
+    },
+    {
+     "id": "q10",
+     "type": "paires",
+     "q": "Associe chaque cellule de l'œil à son rôle.",
+     "paires": [
+      [
+       "Bâtonnets",
+       "Intégrateurs d'intensité"
+      ],
+      [
+       "Cônes",
+       "Filtres passe-bande rouge, vert, bleu"
+      ]
+     ],
+     "expl": "Les cônes, moins nombreux, deviennent inopérants en faible lumière : on perçoit mal les couleurs la nuit."
+    },
+    {
+     "id": "q11",
+     "type": "multi",
+     "q": "Le cerveau est beaucoup plus sensible…",
+     "choix": [
+      "à la luminosité qu'aux couleurs",
+      "aux contrastes qu'aux intensités",
+      "aux mouvements qu'à tout le reste",
+      "aux couleurs qu'à la luminosité",
+      "au centre qu'en périphérie pour l'interpolation"
+     ],
+     "rep": [
+      0,
+      1,
+      2
+     ],
+     "expl": "Il interpole davantage en périphérie qu'au centre. Ces faiblesses sont exploitées par la compression."
+    },
+    {
+     "id": "q12",
+     "type": "vf",
+     "q": "Les standards de codage exploitent à la fois la structure physique des signaux et les faiblesses de nos sens.",
+     "rep": true,
+     "expl": "Il faut connaître le système visuel humain pour lui fournir la juste quantité d'information."
+    },
+    {
+     "id": "q13",
+     "type": "qcm",
+     "q": "L'illusion « checker shadow » illustre surtout…",
+     "choix": [
+      "la sensibilité aux contrastes",
+      "la vision périphérique",
+      "la persistance rétinienne",
+      "le daltonisme"
+     ],
+     "rep": 0,
+     "expl": "Deux cases de même gris semblent différentes selon leur voisinage : on perçoit les contrastes plus que les intensités."
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "titre": "Modèles colorimétriques",
+   "resume": "RGB, CMY(K), HSV, luminance/chrominance.",
+   "questions": [
+    {
+     "id": "q14",
+     "type": "paires",
+     "q": "Associe chaque modèle à son usage.",
+     "paires": [
+      [
+       "RGB (synthèse additive)",
+       "Lumière émise : écrans"
+      ],
+      [
+       "CMY(K) (synthèse soustractive)",
+       "Lumière absorbée : impression"
+      ],
+      [
+       "HSV / TSL",
+       "Perception « intellectuelle » de la couleur, logiciels"
+      ],
+      [
+       "YCbCr / YUV",
+       "Diffusion et compression"
+      ]
+     ],
+     "expl": "Périphériques : primaires ; logiciels : modèles perceptuels ; compression : luminance/chrominance."
+    },
+    {
+     "id": "q15",
+     "type": "qcm",
+     "q": "Primaires CIE-1931 du modèle RGB ?",
+     "choix": [
+      "R 700 nm, G 546,1 nm, B 435,8 nm",
+      "R 400 nm, G 500 nm, B 600 nm",
+      "R 650 nm, G 550 nm, B 450 nm",
+      "R 700 nm, G 700 nm, B 700 nm"
+     ],
+     "rep": 0,
+     "expl": "Ce sont les maxima de réponse des cônes du système visuel humain."
+    },
+    {
+     "id": "q16",
+     "type": "qcm",
+     "q": "Pourquoi ajoute-t-on un plan K au modèle CMY ?",
+     "choix": [
+      "Le noir est traité à part en quadrichromie d'impression",
+      "Pour la transparence",
+      "Pour la luminance des écrans",
+      "Pour coder le blanc"
+     ],
+     "rep": 0,
+     "expl": "CMYK : le noir (K) est imprimé séparément ; sa décomposition varie selon l'imprimante et l'encre."
+    },
+    {
+     "id": "q17",
+     "type": "paires",
+     "q": "Modèle HSV : associe chaque composante à sa signification.",
+     "paires": [
+      [
+       "Teinte (Hue)",
+       "Angle : la longueur d'onde (rouge, jaune, vert…)"
+      ],
+      [
+       "Saturation",
+       "Rayon : densité de teinte (pâle, vif)"
+      ],
+      [
+       "Valeur / luminance",
+       "Élévation : quantité de lumière"
+      ]
+     ],
+     "expl": "HSV passe l'espace RGB en coordonnées cylindriques ou sphériques."
+    },
+    {
+     "id": "q18",
+     "type": "saisie",
+     "q": "Complète la formule de luminance : Y = 0,30·R + 0,59·G + …·B",
+     "rep": [
+      "0,11",
+      "0.11"
+     ],
+     "expl": "Y = 0,30R + 0,59G + 0,11B : le vert pèse le plus. Ce plan assure la compatibilité avec les récepteurs monochromes."
+    },
+    {
+     "id": "q19",
+     "type": "paires",
+     "q": "Associe chaque modèle luminance/chrominance à sa norme de télévision.",
+     "paires": [
+      [
+       "YCbCr",
+       "SECAM (France)"
+      ],
+      [
+       "YUV",
+       "PAL (Allemagne)"
+      ],
+      [
+       "YIQ",
+       "NTSC (États-Unis)"
+      ]
+     ],
+     "expl": "YCbCr est aussi le modèle recommandé par le standard JPEG."
+    },
+    {
+     "id": "q20",
+     "type": "qcm",
+     "q": "Quel modèle de couleur recommande le standard JPEG ?",
+     "choix": [
+      "YCbCr",
+      "RGB",
+      "CMYK",
+      "HSV"
+     ],
+     "rep": 0,
+     "expl": "Séparer luminance et chrominance permet de dégrader davantage la couleur, à laquelle l'œil est moins sensible."
+    },
+    {
+     "id": "q21",
+     "type": "vf",
+     "q": "De la capture à l'impression, une image peut traverser cinq modèles colorimétriques différents.",
+     "rep": true,
+     "expl": "Capteur CCD, compression, traitement, compression, impression : chacun son modèle."
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "titre": "Son et audition",
+   "resume": "Onde, perception, enveloppe, échantillonnage, illusions.",
+   "questions": [
+    {
+     "id": "q22",
+     "type": "qcm",
+     "q": "Physiquement, un son est…",
+     "choix": [
+      "une variation de pression d'un milieu visco-élastique",
+      "une onde électromagnétique",
+      "un flux de photons",
+      "un signal numérique"
+     ],
+     "rep": 0,
+     "expl": "Une onde sphérique décrite par amplitudes, fréquences et phases, qui varient au cours du temps."
+    },
+    {
+     "id": "q23",
+     "type": "qcm",
+     "q": "Spectre audible humain ?",
+     "choix": [
+      "20 Hz – 20 kHz",
+      "400 – 700 nm",
+      "0 – 44,1 kHz",
+      "200 Hz – 2 kHz"
+     ],
+     "rep": 0,
+     "expl": "D'où une fréquence d'échantillonnage d'au moins 40 kHz."
+    },
+    {
+     "id": "q24",
+     "type": "vf",
+     "q": "L'oreille perçoit mieux une différence de 1000 Hz entre 10 kHz et 11 kHz qu'une différence de 10 Hz entre 100 Hz et 110 Hz.",
+     "rep": false,
+     "expl": "C'est l'inverse : la sensibilité est logarithmique. 100 → 110 Hz est perçu, 10 → 11 kHz ne l'est pas."
+    },
+    {
+     "id": "q25",
+     "type": "paires",
+     "q": "Associe chaque caractère perçu du son à sa description.",
+     "paires": [
+      [
+       "Intensité",
+       "Puissance de l'onde, en décibels"
+      ],
+      [
+       "Hauteur",
+       "Fréquence principale (ex. La 440 Hz)"
+      ],
+      [
+       "Timbre",
+       "Structure fréquentielle : reconnaître un instrument"
+      ],
+      [
+       "Durée",
+       "Temps pendant lequel la vibration reste perçue"
+      ]
+     ],
+     "expl": "La perception sensorielle du son est assez éloignée du principe physique."
+    },
+    {
+     "id": "q26",
+     "type": "ordre",
+     "q": "Remets dans l'ordre les trois parties d'un son isolé (cloche).",
+     "items": [
+      "Attaque",
+      "Maintien (sustain)",
+      "Décroissance (decay)"
+     ],
+     "expl": "L'attaque est courte et riche en hautes fréquences ; la décroissance ne contient plus que le fondamental."
+    },
+    {
+     "id": "q27",
+     "type": "qcm",
+     "q": "Quelle partie d'un son contient l'essentiel de l'information cognitive et demande un codage très fin ?",
+     "choix": [
+      "L'attaque",
+      "Le maintien",
+      "La décroissance",
+      "Le silence"
+     ],
+     "rep": 0,
+     "expl": "Expérience de la cloche coupée : sans son attaque, un son connu devient difficile à identifier."
+    },
+    {
+     "id": "q28",
+     "type": "qcm",
+     "q": "Grilles de segmentation temps/fréquence : dans les basses fréquences, elles sont…",
+     "choix": [
+      "fines en fréquence, larges en temps",
+      "larges en fréquence, fines en temps",
+      "uniformes",
+      "absentes"
+     ],
+     "rep": 0,
+     "expl": "Et l'inverse en hautes fréquences (larges en fréquence, fines en temps), pour coller à l'audition."
+    },
+    {
+     "id": "q29",
+     "type": "carte",
+     "q": "Énonce le critère de Nyquist-Shannon.",
+     "rep": "Pour modéliser un signal périodique de fréquence f, il faut au moins 2f échantillons par seconde. Audible jusqu'à 20 kHz → Fe ≥ 40 kHz, d'où 44,1 ou 48 kHz."
+    },
+    {
+     "id": "q30",
+     "type": "paires",
+     "q": "Associe chaque standard à sa fréquence d'échantillonnage.",
+     "paires": [
+      [
+       "CD audio",
+       "44,1 kHz, 16 bits"
+      ],
+      [
+       "Son HD",
+       "48 kHz"
+      ],
+      [
+       "Professionnel",
+       "96 kHz, 24 bits"
+      ],
+      [
+       "Téléphonie numérique",
+       "8 kHz"
+      ]
+     ],
+     "expl": "44,1 et 48 kHz viennent de la compatibilité avec les courants à 50 Hz (Europe) et 60 Hz (USA, Japon)."
+    },
+    {
+     "id": "q31",
+     "type": "qcm",
+     "q": "On additionne 500 Hz et 505 Hz de même amplitude. Qu'entend-on ?",
+     "choix": [
+      "Une seule hauteur avec des battements à 5 Hz",
+      "Deux notes distinctes",
+      "Une fréquence fantôme à 1005 Hz",
+      "Le silence"
+     ],
+     "rep": 0,
+     "expl": "Au-delà d'environ 20 Hz d'écart, les battements deviennent une fréquence fantôme."
+    },
+    {
+     "id": "q32",
+     "type": "saisie",
+     "q": "On joue 550 Hz et 600 Hz ensemble. Quelle fréquence fantôme entend-on en plus (en Hz) ?",
+     "rep": [
+      "50",
+      "50hz",
+      "50 hz"
+     ],
+     "expl": "L'écart (50 Hz) dépasse 20 Hz : les battements se transforment en fréquence fantôme de 50 Hz."
+    },
+    {
+     "id": "q33",
+     "type": "vf",
+     "q": "Une image numérique est une information 2D spatiale indépendante du temps ; un son numérique est une information 1D strictement temporelle.",
+     "rep": true,
+     "expl": "C'est la seule différence notable entre leurs chaînes de traitement."
+    }
+   ]
+  }
+ ]
+}

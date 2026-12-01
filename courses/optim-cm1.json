@@ -1,0 +1,574 @@
+{
+ "format": "octet-cours/1",
+ "id": "optim-cm1",
+ "matiere": "Optimisation pour l'aide à la décision",
+ "titre": "CM1 · Force brute, backtracking, prog. dynamique",
+ "court": "Optim · CM1",
+ "couleur": "#00a86b",
+ "source": "BUT3_CM1_revise_20263.pdf (A. Hubard)",
+ "unites": [
+  {
+   "id": "u1",
+   "titre": "Optimisation et décision",
+   "resume": "Variables, contraintes, objectif ; problème de décision, seuil K et dichotomie.",
+   "questions": [
+    {
+     "id": "q1",
+     "type": "paires",
+     "q": "Associe chaque élément d'un problème d'optimisation à sa définition.",
+     "paires": [
+      [
+       "Variables",
+       "Les choix possibles"
+      ],
+      [
+       "Contraintes",
+       "Ce qui rend une solution admissible"
+      ],
+      [
+       "Objectif",
+       "Le score à optimiser"
+      ],
+      [
+       "Valeur optimale",
+       "Le meilleur score atteignable"
+      ]
+     ],
+     "expl": "Un problème d'optimisation se décrit toujours par ses variables, ses contraintes et son objectif. La valeur optimale est le meilleur score ; une solution optimale est une solution qui l'atteint."
+    },
+    {
+     "id": "q2",
+     "type": "vf",
+     "q": "« Solution optimale » et « valeur optimale » désignent la même chose.",
+     "rep": false,
+     "expl": "La valeur optimale est un nombre (le meilleur score). Une solution optimale est une solution admissible qui atteint ce score ; il peut y en avoir plusieurs."
+    },
+    {
+     "id": "q3",
+     "type": "qcm",
+     "q": "Qu'attend un problème de décision ?",
+     "choix": [
+      "Une réponse oui ou non",
+      "La valeur optimale",
+      "La liste de toutes les solutions",
+      "Une solution approchée"
+     ],
+     "rep": 0,
+     "expl": "Un problème de décision attend une réponse oui/non, par exemple : existe-t-il une solution admissible de score ≥ K ?"
+    },
+    {
+     "id": "q4",
+     "type": "trous",
+     "q": "Pour une maximisation, la décision associée est : existe-t-il une solution admissible de score ___ K ? Pour une minimisation : de score ___ K ?",
+     "rep": [
+      "≥",
+      "≤"
+     ],
+     "intrus": [
+      "=",
+      "<",
+      ">"
+     ],
+     "expl": "On relie décision et optimisation par un seuil K : ≥ K en maximisation, ≤ K en minimisation."
+    },
+    {
+     "id": "q5",
+     "type": "qcm",
+     "q": "On sait que V* ∈ {0, …, 31} et on dispose de la décision D(K). Combien d'appels faut-il à la recherche dichotomique pour trouver V* ?",
+     "choix": [
+      "5",
+      "16",
+      "31",
+      "32"
+     ],
+     "rep": 0,
+     "expl": "Chaque appel divise l'intervalle par deux : log₂(32) = 5 appels. En général, O(log(U+1)) appels sur [0, U]."
+    },
+    {
+     "id": "q6",
+     "type": "vf",
+     "q": "La recherche dichotomique sur le seuil K fournit directement une solution optimale.",
+     "rep": false,
+     "expl": "Elle fournit la valeur optimale V*. Construire une solution qui l'atteint demande une étape supplémentaire."
+    },
+    {
+     "id": "q7",
+     "type": "qcm",
+     "q": "Pour le plus court chemin de s à t dans un graphe orienté pondéré, quel est le score à minimiser ?",
+     "choix": [
+      "La somme des poids des arcs du chemin",
+      "Le nombre de sommets visités",
+      "Le poids du plus lourd arc",
+      "Le nombre d'arcs du graphe"
+     ],
+     "rep": 0,
+     "expl": "Les solutions sont les chemins de s à t et le score est la somme des poids des arcs. Il existe un algorithme polynomial, en O(m + n log n)."
+    },
+    {
+     "id": "q8",
+     "type": "saisie",
+     "q": "Pâtissier : éclair 50 g de sucre, religieuse 80 g, cookie 60 g ; stock 1000 g. Écris la contrainte du sucre sans espaces, avec <= (ex. de forme : 3e+2r+1c<=10).",
+     "rep": [
+      "50e+80r+60c<=1000",
+      "50e+80r+60c≤1000"
+     ],
+     "expl": "Chaque stock donne une contrainte : la quantité consommée ne dépasse pas le stock. Sucre : 50e + 80r + 60c ≤ 1000."
+    },
+    {
+     "id": "q9",
+     "type": "qcm",
+     "q": "Dans le voyageur de commerce (TSP), quelles sont les solutions ?",
+     "choix": [
+      "Les ordres de visite des villes",
+      "Les sous-ensembles de villes",
+      "Les chemins entre deux villes",
+      "Les distances entre villes"
+     ],
+     "rep": 0,
+     "expl": "On visite chaque ville exactement une fois puis on revient au départ : une solution est un ordre de visite (un circuit), le score est sa longueur totale."
+    },
+    {
+     "id": "q10",
+     "type": "carte",
+     "q": "Quelles sont les trois techniques du CM1 et l'idée de chacune ?",
+     "rep": "1. Force brute : énumérer tous les candidats, garder le meilleur admissible.\n2. Retour sur les traces : construire progressivement, abandonner les branches impossibles.\n3. Programmation dynamique : calculer une seule fois les sous-problèmes qui se répètent."
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "titre": "Force brute",
+   "resume": "Énumérer, filtrer, garder le meilleur ; explosion combinatoire.",
+   "questions": [
+    {
+     "id": "q11",
+     "type": "ordre",
+     "q": "Remets dans l'ordre le principe de la recherche exhaustive.",
+     "items": [
+      "Énumérer tous les candidats",
+      "Filtrer ceux qui respectent les contraintes",
+      "Conserver celui qui a le meilleur score"
+     ],
+     "expl": "Force brute : énumérer, filtrer, garder le meilleur score."
+    },
+    {
+     "id": "q12",
+     "type": "qcm",
+     "q": "Combien de candidats la force brute examine-t-elle pour un sac à dos 0/1 à n objets ?",
+     "choix": [
+      "2ⁿ",
+      "n²",
+      "n!",
+      "n·B"
+     ],
+     "rep": 0,
+     "expl": "Chaque objet est pris ou laissé : les candidats sont les vecteurs de {0,1}ⁿ, soit 2ⁿ sous-ensembles."
+    },
+    {
+     "id": "q13",
+     "type": "qcm",
+     "q": "Pour le TSP à N villes avec départ fixé, combien de circuits candidats ?",
+     "choix": [
+      "(N − 1)!",
+      "2ᴺ",
+      "N²",
+      "N!·2"
+     ],
+     "rep": 0,
+     "expl": "On permute les N − 1 autres villes : (N − 1)! circuits. C'est encore pire que 2ᴺ."
+    },
+    {
+     "id": "q14",
+     "type": "saisie",
+     "q": "Pour le pâtissier, les stocks bornent e ≤ 10, r ≤ 11, c ≤ 16. Combien de triplets (e, r, c) la force brute teste-t-elle ?",
+     "rep": [
+      "2244"
+     ],
+     "expl": "11 × 12 × 17 = 2244 (on compte la valeur 0 pour chaque produit). C'est petit : la force brute est raisonnable ici."
+    },
+    {
+     "id": "q15",
+     "type": "paires",
+     "q": "Associe le nombre d'objets n au nombre de candidats 2ⁿ.",
+     "paires": [
+      [
+       "n = 6",
+       "64"
+      ],
+      [
+       "n = 20",
+       "1 048 576"
+      ],
+      [
+       "n = 40",
+       "≈ 1,1 × 10¹²"
+      ],
+      [
+       "n = 10",
+       "1024"
+      ]
+     ],
+     "expl": "Le nombre de candidats double à chaque objet ajouté : c'est l'explosion combinatoire."
+    },
+    {
+     "id": "q16",
+     "type": "qcm",
+     "q": "Quelle est la complexité en temps de la force brute du sac à dos vue en cours ?",
+     "choix": [
+      "O(n·2ⁿ)",
+      "O(2ⁿ)",
+      "O(n·B)",
+      "O(n²)"
+     ],
+     "rep": 0,
+     "expl": "2ⁿ candidats, et chaque candidat demande O(n) opérations pour calculer poids et valeur : O(n·2ⁿ). Mémoire auxiliaire O(n)."
+    },
+    {
+     "id": "q17",
+     "type": "vf",
+     "q": "Utiliser `itertools.product` sans stocker les candidats réduit le nombre de candidats à examiner.",
+     "rep": false,
+     "expl": "Ne pas stocker les candidats économise la mémoire, mais leur nombre reste 2ⁿ."
+    },
+    {
+     "id": "q18",
+     "type": "qcm",
+     "q": "Que produit ce code ?\n```\nfrom itertools import product\nfor x in product([0, 1], repeat=3):\n    print(x)\n```",
+     "choix": [
+      "Les 8 tuples de 0 et 1 de longueur 3",
+      "Les 3 tuples (1,0,0), (0,1,0), (0,0,1)",
+      "Les 6 permutations de (0,1,2)",
+      "Le produit 0 × 1 × 3"
+     ],
+     "rep": 0,
+     "expl": "`product([0,1], repeat=3)` énumère les 2³ = 8 tuples, de (0,0,0) à (1,1,1). Un 1 signifie « prendre l'objet »."
+    },
+    {
+     "id": "q19",
+     "type": "qcm",
+     "q": "Objets : poids (2,3,4,5,6,7), valeurs (3,4,8,8,9,11), capacité B = 10. Quel est le meilleur sac ?",
+     "choix": [
+      "Objets 3 et 5 : valeur 17",
+      "Objets 5 et 6 : valeur 20",
+      "Objets 1, 2 et 3 : valeur 15",
+      "Objet 6 seul : valeur 11"
+     ],
+     "rep": 0,
+     "expl": "Objets 3 et 5 : poids 4 + 6 = 10, valeur 8 + 9 = 17. Les objets 5 et 6 pèsent 13 > 10 : non admissible."
+    },
+    {
+     "id": "q20",
+     "type": "vf",
+     "q": "Pour le plus court chemin, le nombre de chemins simples de s à t peut être factoriel en nombre de sommets.",
+     "rep": true,
+     "expl": "C'est pourquoi on n'énumère pas les chemins : on utilise un algorithme polynomial (Dijkstra, Bellman–Ford…)."
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "titre": "Retour sur les traces",
+   "resume": "Construire pas à pas, couper les branches impossibles.",
+   "questions": [
+    {
+     "id": "q21",
+     "type": "ordre",
+     "q": "Remets dans l'ordre le principe du retour sur les traces (backtracking).",
+     "items": [
+      "Construire une solution partielle",
+      "Essayer un choix et explorer récursivement ses suites",
+      "Revenir en arrière pour essayer l'autre choix"
+     ],
+     "expl": "On construit progressivement et on revient en arrière ; on coupe une branche dès qu'elle ne peut plus mener à une solution admissible."
+    },
+    {
+     "id": "q22",
+     "type": "qcm",
+     "q": "Quand peut-on couper une branche ?",
+     "choix": [
+      "Quand la solution partielle ne peut plus être complétée en solution admissible",
+      "Quand la branche est plus longue que les autres",
+      "Dès qu'on a trouvé une solution admissible",
+      "Quand le score partiel est nul"
+     ],
+     "rep": 0,
+     "expl": "Si une solution partielle ne peut plus devenir admissible, il est inutile d'explorer ses descendants."
+    },
+    {
+     "id": "q23",
+     "type": "qcm",
+     "q": "Sac à dos, B = 10 : on prend l'objet 6 (poids 7). Il reste 3. Peut-on prendre l'objet 5 (poids 6) ?",
+     "choix": [
+      "Non, la branche est coupée",
+      "Oui, on vérifiera la capacité à la fin",
+      "Oui, si on retire ensuite un objet",
+      "Seulement si sa valeur est grande"
+     ],
+     "rep": 0,
+     "expl": "6 > 3 : dépassement. Les poids sont positifs, donc ajouter d'autres objets ne peut jamais réparer un dépassement : on coupe."
+    },
+    {
+     "id": "q24",
+     "type": "vf",
+     "q": "Le retour sur les traces supprime l'explosion combinatoire dans le pire cas.",
+     "rep": false,
+     "expl": "Si tous les objets tiennent ensemble, aucune branche n'est coupée et on retrouve 2ⁿ feuilles. On gagne sur certaines instances seulement."
+    },
+    {
+     "id": "q25",
+     "type": "qcm",
+     "q": "Sur l'exemple du cours (6 objets, B = 10), combien de feuilles admissibles le retour sur les traces visite-t-il, contre 64 candidats en force brute ?",
+     "choix": [
+      "20",
+      "6",
+      "32",
+      "64"
+     ],
+     "rep": 0,
+     "expl": "20 feuilles admissibles contre 64 candidats complets. Le nombre de feuilles ne mesure pas à lui seul le temps de calcul."
+    },
+    {
+     "id": "q26",
+     "type": "paires",
+     "q": "Associe chaque problème à sa coupure possible en backtracking.",
+     "paires": [
+      [
+       "Sac à dos",
+       "Ne pas prendre un objet qui dépasse la capacité restante"
+      ],
+      [
+       "TSP",
+       "Couper si la longueur parcourue atteint le meilleur circuit connu"
+      ],
+      [
+       "Pâtissier",
+       "Borner la quantité suivante avec les stocks restants"
+      ],
+      [
+       "Plus court chemin",
+       "Abandonner les impasses"
+      ]
+     ],
+     "expl": "Chaque problème offre ses propres coupures ; l'art est de les justifier."
+    },
+    {
+     "id": "q27",
+     "type": "trous",
+     "q": "Dans `explorer(i, b, score)`, i est le nombre d'objets ___, b la capacité ___ et score la valeur ___.",
+     "rep": [
+      "restants",
+      "restante",
+      "accumulée"
+     ],
+     "intrus": [
+      "optimale",
+      "totale",
+      "pris"
+     ],
+     "expl": "L'état décrit ce qu'il reste à décider : i objets restants, capacité restante b, et la valeur déjà accumulée."
+    },
+    {
+     "id": "q28",
+     "type": "vf",
+     "q": "Sur un graphe complet, tout préfixe d'un circuit du TSP peut être complété en circuit.",
+     "rep": true,
+     "expl": "Sur un graphe complet, on peut toujours finir le circuit : on ne coupe donc qu'avec une borne sur la longueur (meilleur circuit connu)."
+    },
+    {
+     "id": "q29",
+     "type": "qcm",
+     "q": "Dans le code de `retour_sur_traces`, pourquoi remet-on `x[i - 1] = 0` après l'appel qui prend l'objet ?",
+     "choix": [
+      "Pour revenir en arrière et laisser l'état propre pour les autres branches",
+      "Pour vider la mémoire",
+      "Pour compter les feuilles",
+      "Pour trier les objets"
+     ],
+     "rep": 0,
+     "expl": "C'est le « retour » : on annule le choix avant de remonter, afin que les autres branches partent d'un état correct."
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "titre": "Programmation dynamique",
+   "resume": "États, récurrence, table F(i, b), coût pseudo-polynomial.",
+   "questions": [
+    {
+     "id": "q30",
+     "type": "qcm",
+     "q": "Quelle est l'idée centrale de la programmation dynamique ?",
+     "choix": [
+      "Calculer une seule fois la valeur d'un sous-problème et la réutiliser",
+      "Tester tous les candidats en parallèle",
+      "Couper les branches impossibles",
+      "Arrondir une solution fractionnaire"
+     ],
+     "rep": 0,
+     "expl": "Un état décrit le problème restant ; on calcule sa valeur optimale une fois et on la stocke (table ou cache)."
+    },
+    {
+     "id": "q31",
+     "type": "carte",
+     "q": "Que représente F(i, b) dans le sac à dos ?",
+     "rep": "La valeur maximale obtenue avec les objets 1, …, i et une capacité au plus b. La réponse cherchée est F(n, B). Cas de base : F(0, b) = 0 et F(i, 0) = 0."
+    },
+    {
+     "id": "q32",
+     "type": "qcm",
+     "q": "Quelle est la récurrence quand pᵢ ≤ b ?",
+     "choix": [
+      "F(i, b) = max(F(i−1, b), vᵢ + F(i−1, b − pᵢ))",
+      "F(i, b) = F(i−1, b) + vᵢ",
+      "F(i, b) = max(F(i, b−1), vᵢ + F(i, b − pᵢ))",
+      "F(i, b) = min(F(i−1, b), vᵢ)"
+     ],
+     "rep": 0,
+     "expl": "Deux cas : laisser i (F(i−1, b)) ou le prendre (vᵢ + F(i−1, b − pᵢ)). Les deux termes utilisent la ligne i − 1 : chaque objet est pris au plus une fois."
+    },
+    {
+     "id": "q33",
+     "type": "vf",
+     "q": "Si pᵢ > b, alors F(i, b) = F(i − 1, b).",
+     "rep": true,
+     "expl": "L'objet i ne tient pas : on ne peut que le laisser."
+    },
+    {
+     "id": "q34",
+     "type": "saisie",
+     "q": "Objet 3 : p₃ = 4, v₃ = 8. On sait F(2, 7) = 7 et F(2, 3) = 4. Que vaut F(3, 7) ?",
+     "rep": [
+      "12"
+     ],
+     "expl": "F(3, 7) = max(F(2, 7), 8 + F(2, 3)) = max(7, 8 + 4) = 12 : on prend l'objet 3 puis l'objet 2."
+    },
+    {
+     "id": "q35",
+     "type": "saisie",
+     "q": "On sait F(4, 10) = 16, F(4, 4) = 8, et l'objet 5 a p₅ = 6, v₅ = 9. Que vaut F(5, 10) ?",
+     "rep": [
+      "17"
+     ],
+     "expl": "F(5, 10) = max(16, 9 + F(4, 4)) = max(16, 17) = 17."
+    },
+    {
+     "id": "q36",
+     "type": "qcm",
+     "q": "Quelle est la complexité en temps de la table dynamique du sac à dos ?",
+     "choix": [
+      "O(n·B)",
+      "O(2ⁿ)",
+      "O(n log B)",
+      "O(n²)"
+     ],
+     "rep": 0,
+     "expl": "(n + 1)(B + 1) cases, chacune en temps constant : O(n·B) en temps et en mémoire."
+    },
+    {
+     "id": "q37",
+     "type": "qcm",
+     "q": "Pourquoi dit-on que O(n·B) est « pseudo-polynomial » ?",
+     "choix": [
+      "Le coût dépend de la valeur numérique de B, alors que B s'écrit sur O(log B) bits",
+      "Parce qu'il est exponentiel en n",
+      "Parce que la table est creuse",
+      "Parce qu'on utilise des réels"
+     ],
+     "rep": 0,
+     "expl": "La taille de l'entrée est O(log B) bits : une très grande capacité rend la table impraticable."
+    },
+    {
+     "id": "q38",
+     "type": "vf",
+     "q": "Si l'on ne veut que la valeur optimale, garder seulement deux lignes de la table ramène la mémoire à O(B).",
+     "rep": true,
+     "expl": "La ligne i ne dépend que de la ligne i − 1."
+    },
+    {
+     "id": "q39",
+     "type": "qcm",
+     "q": "Que fait le décorateur `@cache` dans la version récursive ?",
+     "choix": [
+      "Il mémorise la réponse pour chaque couple (i, b) déjà calculé",
+      "Il parallélise les appels",
+      "Il supprime la récursion",
+      "Il trie les objets par valeur"
+     ],
+     "rep": 0,
+     "expl": "C'est la mémoïsation : même récurrence, mais seuls les états demandés sont calculés, chacun une seule fois."
+    },
+    {
+     "id": "q40",
+     "type": "paires",
+     "q": "Associe chaque problème à l'état utilisé en programmation dynamique.",
+     "paires": [
+      [
+       "Sac à dos",
+       "(i, b) : objets restants et capacité"
+      ],
+      [
+       "TSP",
+       "Ensemble des villes visitées et dernière ville"
+      ],
+      [
+       "Bellman–Ford",
+       "Sommet d'arrivée et au plus k arcs"
+      ],
+      [
+       "Pâtissier",
+       "Stocks restants de chaque ingrédient"
+      ]
+     ],
+     "expl": "Un bon état contient toute l'information utile pour la suite, et rien de plus."
+    },
+    {
+     "id": "q41",
+     "type": "qcm",
+     "q": "Quel est le temps de la programmation dynamique pour le TSP à N villes ?",
+     "choix": [
+      "O(N²·2ᴺ) : mieux que (N−1)!, mais encore exponentiel",
+      "O(N²) : polynomial",
+      "O(N!) : comme la force brute",
+      "O(N·log N)"
+     ],
+     "rep": 0,
+     "expl": "Environ N·2ᴺ états, chacun en O(N) : O(N²·2ᴺ)."
+    },
+    {
+     "id": "q42",
+     "type": "vf",
+     "q": "La programmation dynamique est toujours polynomiale.",
+     "rep": false,
+     "expl": "Le gain dépend du nombre d'états distincts : pour le TSP il reste exponentiel, pour le sac à dos il est pseudo-polynomial."
+    },
+    {
+     "id": "q43",
+     "type": "paires",
+     "q": "Bilan : associe chaque méthode à ce qu'elle évite.",
+     "paires": [
+      [
+       "Force brute",
+       "Rien : elle teste tous les candidats"
+      ],
+      [
+       "Retour sur les traces",
+       "Les suites de choix devenues impossibles"
+      ],
+      [
+       "Programmation dynamique",
+       "Les calculs répétés pour un même état"
+      ]
+     ],
+     "expl": "Pour choisir : compter les candidats, justifier les coupures, puis chercher un état qui résume le problème restant."
+    },
+    {
+     "id": "q44",
+     "type": "vf",
+     "q": "Pour le sac à dos, relâcher xᵢ ∈ {0,1} en 0 ≤ xᵢ ≤ 1 donne une borne supérieure de l'optimum.",
+     "rep": true,
+     "expl": "La relaxation autorise plus de solutions, donc sa valeur (17,57 ici) majore l'optimum entier (17)."
+    }
+   ]
+  }
+ ]
+}
